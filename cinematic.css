@@ -48,6 +48,7 @@ a { color: inherit; }
 .header.is-scrolled { position: fixed; background: rgba(9, 10, 11, .96); box-shadow: 0 8px 28px rgba(0, 0, 0, .24); backdrop-filter: blur(12px); }
 .nav { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
 .nav__logo { flex: 0 0 auto; }
+.nav__logo a { color: inherit; text-decoration: none; }
 .nav__logo h3 { margin: 0; color: #fff7ed; font: 400 clamp(2rem, 3vw, 2.8rem)/.85 var(--cinema-script); letter-spacing: .01em; }
 .nav__menu { display: flex; align-items: center; gap: clamp(13px, 2vw, 28px); list-style: none; padding: 0; margin: 0 0 0 auto; }
 .nav__link { position: relative; display: inline-block; padding: 12px 0; color: rgba(244,238,228,.82); text-decoration: none; text-transform: uppercase; font-size: 9px; letter-spacing: .16em; transition: color .25s ease; }
@@ -93,7 +94,8 @@ a { color: inherit; }
 .film-reel__item strong { font: 500 clamp(1.1rem, 1.8vw, 1.65rem)/1.05 var(--cinema-serif); }
 
 /* Chapter titles and consistent section rhythm. */
-section { scroll-margin-top: 74px; }
+/* The document already reserves the header height with scroll-padding. */
+section, .rrs-visual-card[id] { scroll-margin-top: 12px; }
 .section__title { position: relative; margin: 0 0 36px; color: var(--cinema-paper); font: 500 clamp(2.8rem, 5vw, 5rem)/.9 var(--cinema-serif); letter-spacing: -.045em; }
 .section__title::after { content: ""; display: block; width: 50px; height: 1px; margin-top: 22px; background: var(--cinema-gold); }
 .eyebrow { margin: 0 0 12px; color: var(--cinema-gold); font-size: 8px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; }
@@ -221,19 +223,19 @@ section { scroll-margin-top: 74px; }
 @keyframes gate-out { 0% { opacity: 1; clip-path: inset(0); } 65% { opacity: 1; clip-path: inset(0 0 48%); } 100% { opacity: 0; clip-path: inset(50% 0 50%); } }
 
 /* Tablet and phone compositions: preserve the poster-like opening and readable credits. */
+@media (min-width: 981px) and (max-width: 1120px) {
+  .nav__menu { gap: 14px; }
+  .nav__link { letter-spacing: .1em; }
+}
 @media (max-width: 980px) {
-  .nav { min-height: 78px; }
-  .nav__menu { gap: 13px; }
-  .nav__link { font-size: 8px; letter-spacing: .11em; }
   .hero__content { grid-template-columns: minmax(0,1fr) minmax(210px,.62fr); gap: 30px; }
   .hero__title { font-size: clamp(3.8rem, 8vw, 6.4rem); }
   .directors-cut__inner { gap: 35px; }
   .directors-cut__visual, .directors-cut__visual img { min-height: 380px; }
   .highlight-card { padding-inline: 17px; }
 }
-@media (max-width: 760px) {
-  html { scroll-padding-top: 72px; }
-  .container { width: min(100% - 38px, 560px); }
+@media (max-width: 980px) {
+  html { scroll-padding-top: 76px; }
   .header { background: linear-gradient(180deg, rgba(5,5,4,.88), rgba(5,5,4,.35)); }
   .nav { min-height: 72px; }
   .nav__logo h3 { font-size: 2.35rem; }
@@ -243,6 +245,9 @@ section { scroll-margin-top: 74px; }
   .nav__menu li + li { border-top: 1px solid rgba(231,201,158,.12); }
   .nav__link { display: block; padding: 12px 0; font-size: 9px; letter-spacing: .16em; }
   .nav__link::after { bottom: 5px; }
+}
+@media (max-width: 760px) {
+  .container { width: min(100% - 38px, 560px); }
   .hero { min-height: auto; }
   .hero::after { background: linear-gradient(90deg, rgba(9,9,8,.88), rgba(9,9,8,.22)), linear-gradient(0deg, #090908 0%, transparent 26%, rgba(0,0,0,.2) 100%); }
   .hero__content { grid-template-columns: minmax(0,1fr); gap: 28px; padding-top: 126px; padding-bottom: 48px; }
@@ -526,7 +531,7 @@ section { scroll-margin-top: 74px; }
 
 
 /* Phase 8 — mobile navigation containment and legibility. */
-@media (max-width: 760px) {
+@media (max-width: 980px) {
   .nav__menu {
     box-sizing: border-box !important;
     width: auto !important;
@@ -539,7 +544,10 @@ section { scroll-margin-top: 74px; }
     border: 1px solid rgba(201,160,108,.42) !important;
     background: rgba(10,9,8,.99) !important;
     box-shadow: 0 18px 42px rgba(0,0,0,.65) !important;
-    overflow: hidden;
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .nav__menu li { min-width: 0; }
   .nav__link {
@@ -547,11 +555,12 @@ section { scroll-margin-top: 74px; }
     width: 100%;
     padding: 15px 0 !important;
     color: var(--cinema-paper) !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
     letter-spacing: .16em !important;
     line-height: 1.3;
   }
   .nav__link::after { display: none; }
+  .nav__link.active { color: var(--cinema-gold-light) !important; }
   .nav__link:focus-visible { outline: 1px solid var(--cinema-gold-light); outline-offset: -2px; }
   body.navigation-open { overflow: hidden; }
   body.navigation-open .header { background: rgba(8,8,7,.99) !important; }

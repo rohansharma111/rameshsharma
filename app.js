@@ -16,6 +16,8 @@
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('primary-navigation');
     const navLinks = Array.from(document.querySelectorAll('.nav__link'));
+    const currentPage = navLinks.find(link => link.getAttribute('aria-current') === 'page');
+    const sections = [...document.querySelectorAll('main section[id]')];
 
     const closeMenu = () => {
       if (!navToggle || !navMenu) return;
@@ -36,25 +38,33 @@
       navToggle.setAttribute('aria-expanded', 'true');
       navToggle.setAttribute('aria-label', 'Close navigation menu');
       const spans = navToggle.querySelectorAll('span');
-      if (spans[0]) spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      if (spans[0]) spans[0].style.transform = 'translateY(5px) rotate(45deg)';
       if (spans[1]) spans[1].style.opacity = '0';
-      if (spans[2]) spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+      if (spans[2]) spans[2].style.transform = 'translateY(-5px) rotate(-45deg)';
     };
 
     if (navToggle && navMenu) {
-      navToggle.addEventListener('click', () => {
-        navMenu.classList.contains('active') ? closeMenu() : openMenu();
+      navToggle.addEventListener('click', (event) => {
+        if (navMenu.classList.contains('active')) return closeMenu();
+        openMenu();
+        navMenu.scrollTop = 0;
+        if (event.detail === 0) navLinks[0]?.focus();
       });
 
       navLinks.forEach((link) => {
         link.addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          closeMenu();
           const href = link.getAttribute('href');
           // Only intercept in-page anchors. Cross-page links must navigate normally.
           if (!href || !href.startsWith('#')) return;
           const target = document.querySelector(href);
           if (!target) return;
           event.preventDefault();
-          closeMenu();
+          if (event.detail === 0) {
+            target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+          }
           const headerOffset = header ? header.getBoundingClientRect().height : 0;
           const top = window.scrollY + target.getBoundingClientRect().top - headerOffset - 8;
           window.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
@@ -75,8 +85,11 @@
         }
       });
 
+      header.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
+      });
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) closeMenu();
+        if (navMenu.classList.contains('active') && !navToggle.getClientRects().length) closeMenu();
       });
     }
 
@@ -99,12 +112,13 @@
     let scrollPending = false;
     const updateScrollState = () => {
       if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
-      const marker = window.scrollY + (header ? header.getBoundingClientRect().height : 0) + 100;
+      const marker = (header ? header.getBoundingClientRect().height : 0) + 100;
       let currentId = 'home';
-      document.querySelectorAll('main section[id]').forEach((section) => {
-        if (section.offsetTop <= marker) currentId = section.id;
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) currentId = section.id;
       });
       navLinks.forEach((link) => {
+        if (link === currentPage) return;
         const active = link.getAttribute('href') === '#' + currentId;
         link.classList.toggle('active', active);
         if (active) link.setAttribute('aria-current', 'location');
@@ -224,7 +238,9 @@
     const rollStatus = document.getElementById('roll-status');
     const hero = document.querySelector('.hero--production-set');
     if (rollButton && hero) {
+      let chapterTimer;
       rollButton.addEventListener('click', () => {
+        window.clearTimeout(chapterTimer);
         const rolling = !hero.classList.contains('is-rolling');
         hero.classList.toggle('is-rolling', rolling);
         document.body.classList.toggle('is-camera-rolling', rolling);
@@ -239,7 +255,7 @@
         if (rolling) {
           hero.classList.add('camera-take-started');
           // Let the recording slate appear, then reveal the next chapter like a film opening.
-          window.setTimeout(() => {
+          chapterTimer = window.setTimeout(() => {
             const nextChapter = document.querySelector('.story-trailer');
             if (!nextChapter) return;
             const headerHeight = header ? header.getBoundingClientRect().height : 0;

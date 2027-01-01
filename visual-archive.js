@@ -15,7 +15,9 @@
         const visible = category === 'all' || (category === 'videos' ? card.dataset.visualKind === 'video' : category === card.dataset.visualCategory);
         card.hidden = !visible;
         // Filtering out a card must immediately stop its audio, too.
-        if (!visible) card.querySelectorAll('video').forEach(video => video.pause());
+        if (!visible) card.querySelectorAll('video').forEach(video => {
+          if (!video.paused) video.pause();
+        });
         if (visible) shown++;
       }
       for (const choice of filters.querySelectorAll('button[data-visual-filter]')) {
@@ -23,7 +25,7 @@
         choice.classList.toggle('is-active', active);
         choice.setAttribute('aria-pressed', String(active));
       }
-      if (status) status.textContent = `${shown} visual ${shown === 1 ? 'story' : 'stories'} in this selection`;
+      if (status) status.textContent = `${shown} career ${shown === 1 ? 'moment' : 'moments'}`;
     });
   }
 
@@ -62,6 +64,17 @@
     };
 
     if ('IntersectionObserver' in window) {
+      // Only fetch a preview frame near the viewport. Clips with a poster
+      // need no video data until the visitor presses play.
+      const previews = new IntersectionObserver(entries => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          target.preload = 'metadata';
+          previews.unobserve(target);
+        }
+      }, { rootMargin: '400px 0px' });
+      videos.filter(video => !video.poster).forEach(video => previews.observe(video));
+
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if ((!entry.isIntersecting || entry.intersectionRatio < minimumVisibleRatio) && !entry.target.paused) {
@@ -86,38 +99,88 @@
   if (!links.length) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'rrs-photo-dialog';
-  dialog.setAttribute('aria-label', 'Full-resolution visual archive image');
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'rrs-photo-dialog__close';
-  close.setAttribute('aria-label', 'Close image');
+  dialog.setAttribute('aria-label', 'Photo viewer');
+  const bar = document.createElement('div');
+  bar.className = 'rrs-photo-dialog__bar';
+  const control = (name, label) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rrs-photo-dialog__' + name;
+    button.setAttribute('aria-label', label);
+    return button;
+  };
+  const previous = control('previous', 'Previous photo');
+  const next = control('next', 'Next photo');
+  const close = control('close', 'Close image');
   close.textContent = '×';
+  close.autofocus = true;
+  const count = document.createElement('span');
+  bar.append(previous, count, next, close);
   const image = document.createElement('img');
   image.className = 'rrs-photo-dialog__image';
+  image.draggable = false;
   const caption = document.createElement('p');
   caption.className = 'rrs-photo-dialog__caption';
+  caption.setAttribute('aria-live', 'polite');
   const source = document.createElement('a');
   source.className = 'rrs-photo-dialog__source';
   source.target = '_blank';
   source.rel = 'noopener noreferrer';
   source.textContent = 'View full-size image ↗';
-  dialog.append(close, image, caption, source);
+  dialog.append(bar, image, caption, source);
   document.body.append(dialog);
+
+  let selection = [];
+  let index = 0;
+  const showPhoto = (position) => {
+    index = (position + selection.length) % selection.length;
+    const link = selection[index];
+    const original = link.querySelector('img');
+    image.src = link.href;
+    image.alt = original.alt;
+    caption.textContent = link.closest('figure').querySelector('h3')?.textContent || original.alt;
+    source.href = link.href;
+    count.textContent = `${index + 1} / ${selection.length}`;
+  };
+  previous.addEventListener('click', () => showPhoto(index - 1));
+  next.addEventListener('click', () => showPhoto(index + 1));
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showPhoto(index + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  // Allow vertical panning and pinch zoom while swiping between photos.
+  let start;
+  image.addEventListener('pointerdown', event => {
+    start = event.isPrimary && event.button === 0 ? event : null;
+    if (start) image.setPointerCapture(event.pointerId);
+  });
+  image.addEventListener('pointercancel', () => { start = null; });
+  image.addEventListener('pointerup', event => {
+    if (!start || event.pointerId !== start.pointerId) return;
+    const dx = event.clientX - start.clientX;
+    const dy = event.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showPhoto(index + (dx < 0 ? 1 : -1));
+    }
+  });
+
   for (const link of links) {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+      selection = links.filter(photo => !photo.closest('[hidden]'));
       event.preventDefault();
-      const card = link.closest('.rrs-visual-card');
-      const original = link.querySelector('img');
-      if (!original) return;
-      image.src = link.href;
-      image.alt = original.alt;
-      caption.textContent = card?.querySelector('figcaption h3')?.textContent || original.alt;
-      source.href = link.href;
+      videos.forEach(video => {
+        if (!video.paused) video.pause();
+      });
+      previous.hidden = next.hidden = selection.length < 2;
+      showPhoto(selection.indexOf(link));
       dialog.showModal();
-      close.focus();
     });
   }
 })();

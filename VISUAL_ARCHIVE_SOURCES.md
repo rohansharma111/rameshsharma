@@ -11,7 +11,7 @@ The photo and video gallery is a director's visual portfolio, with **28 selected
 - Keep public-facing UI free of "Facebook import," "source file," "read caption on Facebook," or similar provenance instructions.
 
 ## Site integration
-- `index.html#visual-stories`: 16-image/video homepage showcase.
+- `index.html#visual-stories`: 14-photo homepage showcase, including three studio photographs.
 - `behind-the-frame.html#visual-archive`: all 50 career moments, category filters and full-image viewer.
 - `data/career-gallery.json`: machine-readable media inventory; fields are editorial metadata.
 - `assets/rrs-career/`: original media.

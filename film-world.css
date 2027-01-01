@@ -1189,12 +1189,12 @@ a:focus-visible, button:focus-visible {
   letter-spacing: -.04em; text-wrap: balance;
 }
 .hero--production-set .hero__image { display: none !important; }
-.hero--production-set .hero__subtitle { font-size: clamp(10px, 1.2vw, 14px); }
+.hero--production-set .hero__subtitle { font-size: clamp(10px, 1.2vw, 14px); text-wrap: balance; }
 .hero--production-set .hero__buttons { justify-content: center; }
 .hero--production-set .hero__buttons .btn { min-height: 62px; }
 @media (max-width: 760px) {
   .hero.hero--production-set { min-height: 100svh !important; }
-  .hero--production-set .hero__content.container { padding: 112px 18px 250px !important; width: 100% !important; }
+  .hero--production-set .hero__content.container { padding: 126px 18px 250px !important; width: 100% !important; }
   .hero--production-set .hero__text { padding: 18px 8px; background: radial-gradient(ellipse, rgba(5,4,3,.8), rgba(5,4,3,.48) 70%, transparent 100%); }
   .hero--production-set .hero__title { font-size: clamp(2.8rem, 12vw, 4.2rem) !important; }
   .hero--production-set .hero__set-camera { left: -13%; bottom: 12%; opacity: .6; }
@@ -1761,7 +1761,14 @@ body::after {
 }
 @media (min-width:761px) {
   .hero--production-set .hero__content { padding-top:130px; padding-bottom:86px; }
-  .hero--production-set .hero__text { max-width:680px; }
+  .hero--production-set .hero__text { max-width:680px; container-type:inline-size; }
+  /* Size the name to its column next to the portrait, even on wide displays. */
+  .hero--production-set .hero__title {
+    font-size:min(7.5vw, 4.75rem) !important;
+    font-size:20.5cqi !important;
+    overflow-wrap:normal;
+    line-height:.94;
+  }
 }
 @media (max-width:760px) {
   .hero--production-set .hero__content { display:flex; flex-direction:column; align-items:stretch; gap:25px; }
