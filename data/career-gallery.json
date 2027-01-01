@@ -1,7 +1,47 @@
 {
   "source": "Career photographs, production memories and film diary",
-  "version": 2,
+  "version": 3,
   "items": [
+    {
+      "id": "script-review",
+      "kind": "photo",
+      "path": "assets/rrs-career/script-review.webp",
+      "category": "studio",
+      "date": null,
+      "title": "Reading through the script",
+      "caption": "Ramesh R Sharma and two colleagues review a scene together.",
+      "alt": "Ramesh R Sharma sits between two colleagues as they study the pages on a table."
+    },
+    {
+      "id": "studio-conversation",
+      "kind": "photo",
+      "path": "assets/rrs-career/studio-conversation.webp",
+      "category": "studio",
+      "date": null,
+      "title": "At the mixing desk",
+      "caption": "A conversation with the team in the recording studio.",
+      "alt": "Ramesh R Sharma and colleagues beside the studio monitors and mixing console."
+    },
+    {
+      "id": "team-discussion",
+      "kind": "photo",
+      "path": "assets/rrs-career/team-discussion.webp",
+      "category": "studio",
+      "date": null,
+      "title": "Talking through a scene",
+      "caption": "Ramesh demonstrates a movement during a group discussion.",
+      "alt": "Ramesh R Sharma gestures with both hands as the team looks on."
+    },
+    {
+      "id": "recording-room",
+      "kind": "photo",
+      "path": "assets/rrs-career/recording-room.webp",
+      "category": "studio",
+      "date": null,
+      "title": "In the recording room",
+      "caption": "A moment together by the studio window.",
+      "alt": "Ramesh R Sharma seated with three colleagues next to the recording booth."
+    },
     {
       "id": "ek-se-badhkar-ek",
       "kind": "photo",
