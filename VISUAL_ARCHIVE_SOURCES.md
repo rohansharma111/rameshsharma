@@ -1,6 +1,6 @@
 # Career gallery — image sources and standards
 
-The photo and video gallery is a director's visual portfolio, with **24 selected original photographs and 22 selected video clips**, a total of 46 professionally relevant career records. Its content is based on the director's data export and earlier verified portfolio photographs; the website does not identify the import source in gallery labels or require visitors to leave the site to read captions.
+The photo and video gallery is a director's visual portfolio, with **28 original photographs and 22 selected video clips**, a total of 50 professionally relevant career records. Its content is based on the director’s data export, verified portfolio photographs and four studio photographs supplied by the owner. The website does not identify the import source in gallery labels or require visitors to leave the site to read captions.
 
 ## Editorial rules
 - Present each career item with its own professional title and caption. Long captions can expand inline with **Read more**.
@@ -11,9 +11,9 @@ The photo and video gallery is a director's visual portfolio, with **24 selected
 - Keep public-facing UI free of "Facebook import," "source file," "read caption on Facebook," or similar provenance instructions.
 
 ## Site integration
-- `index.html#visual-stories`: 12-image/video homepage showcase.
-- `behind-the-frame.html#visual-archive`: all 46 career moments, category filters and full-image viewer.
-- `data/career-gallery.json`: machine-readable media inventory; fields are editorial metadata.
+- `index.html#visual-stories`: four studio photographs and 12 additional photo and video stories.
+- `behind-the-frame.html#visual-archive`: all 50 career moments, category filters, text search and full-image viewer. Link directly to the new studio group with `behind-the-frame.html#studio`.
+- `data/career-gallery.json`: machine-readable media inventory; fields are editorial metadata. Use `null` for an unknown date. Keep both static galleries in sync with this file. The `kalpna-shoot-studio` entry retains its original source path, but displays the intact same-shoot photograph from `kalpna-set` to avoid a cropped portrait.
 - `assets/rrs-career/`: original media.
 - `visual-archive.css` and `visual-archive.js`: presentation, filters, and image viewer.
 
