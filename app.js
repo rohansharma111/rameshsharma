@@ -18,6 +18,7 @@
     const navLinks = Array.from(document.querySelectorAll('.nav__link'));
     const currentPage = navLinks.find(link => link.getAttribute('aria-current') === 'page');
     const sections = [...document.querySelectorAll('main section[id]')];
+    const contact = document.getElementById('contact');
 
     const closeMenu = () => {
       if (!navToggle || !navMenu) return;
@@ -117,6 +118,10 @@
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top <= marker) currentId = section.id;
       });
+      // On tall screens the last section cannot scroll all the way to the header.
+      if (contact && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        currentId = contact.id;
+      }
       navLinks.forEach((link) => {
         if (link === currentPage) return;
         const active = link.getAttribute('href') === '#' + currentId;
@@ -139,7 +144,7 @@
     const revealTargets = document.querySelectorAll(
       '.section__title, .directors-cut__visual, .directors-cut__copy, .featured-serial, ' +
       '.film-reel__item, .highlight-card, .film-card, .ad-card, .timeline__item, ' +
-      '.detail-card, .contact__info, .contact__social'
+      '.detail-card, .contact__info, .contact__social, .contact__details'
     );
 
     if (!reducedMotion.matches && 'IntersectionObserver' in window) {
