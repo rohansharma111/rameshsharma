@@ -8,7 +8,7 @@
     <meta name="description" content="Explore the official portfolio of Ramesh R Sharma (Ramesh Sharma), Indian film and television director. See his credits, productions and on-set photographs.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="Ramesh R Sharma">
-    <meta name="theme-color" content="#0d0d0c">
+    <meta name="theme-color" content="#090908">
     <link rel="canonical" href="https://rameshsharma.vercel.app/">
     <link rel="icon" type="image/jpeg" sizes="192x192" href="https://res.cloudinary.com/dipuhwwmz/image/upload/c_fill,g_face,w_192,h_192/v1766900320/IMG-20210510-WA0031_qj7vcw.jpg">
   <link rel="apple-touch-icon" sizes="192x192" href="https://res.cloudinary.com/dipuhwwmz/image/upload/c_fill,g_face,w_192,h_192/v1766900320/IMG-20210510-WA0031_qj7vcw.jpg">
@@ -88,446 +88,650 @@
     }
     </script>
 
-  <link rel="preload" href="assets/fonts/bodoni.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/bodoni-italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cinematic.css">
-  <link rel="stylesheet" href="film-world.css">
-  <link rel="stylesheet" href="visual-archive.css">
-  <noscript>
-    <style>
-      @media (max-width: 1000px) {
-        .header { position: relative; }
-        .nav { height: auto; padding-block: 14px; }
-        .nav-toggle { display: none; }
-        .nav ul { position: static; display: flex; flex-wrap: wrap; gap: 4px 16px; order: 3; grid-column: 1 / -1; padding: 0; background: none; box-shadow: none; border: 0; }
-        .nav ul a { font-size: 14px; min-height: 38px; border: 0; }
-      }
-    </style>
-  </noscript>
-  <script src="app.js" defer></script>
-  <script src="visual-archive.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cinematic.css">
+    <link rel="stylesheet" href="film-world.css">
+    <link rel="stylesheet" href="visual-archive.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.6a1 1 0 0 1 1.5-.86l13 7.4a1 1 0 0 1 0 1.72l-13 7.4A1 1 0 0 1 6 19.4Z"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
-    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
-  </svg>
-  <header class="header">
-    <nav class="container nav" aria-label="Main navigation">
-      <a class="wordmark" href="#home" aria-label="Ramesh R Sharma home">RRS</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu" type="button"><span></span><span></span></button>
-      <ul id="primary-navigation">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#bio">Biography</a></li>
-        <li><a href="#filmography">Filmography</a></li>
-        <li><a href="#tv-serials">Television</a></li>
-        <li><a href="#visual-stories">Gallery</a></li>
-        <li><a href="behind-the-frame.html">Archive <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-      </ul>
-      <a class="contact-link" href="#contact">Get in touch <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </nav>
-  </header>
-  <main id="main-content">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav__logo">
+                <h3>Ramesh R Sharma</h3>
+            </div>
+            <ul class="nav__menu" id="primary-navigation">
+                <li><a href="#home" class="nav__link">Home</a></li>
+                <li><a href="#directors-cut" class="nav__link">Director’s Cut</a></li>
+                <li><a href="#bio" class="nav__link">Biography</a></li>
+                <li><a href="#visual-stories" class="nav__link">Gallery</a></li>
+                <li><a href="#filmography" class="nav__link">Filmography</a></li>
+                <li><a href="#tv-serials" class="nav__link">Television</a></li>
+                <li><a href="behind-the-frame.html" class="nav__link">Behind the Frame</a></li>
+                <li><a href="#contact" class="nav__link">Contact</a></li>
+            </ul>
+            <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
 
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-art" aria-label="Studio photographs" role="group">
-        <img class="hero-shot portrait current" src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766900320/IMG-20210510-WA0031_qj7vcw.jpg" width="1080" height="1076" alt="Ramesh R Sharma in the recording studio" fetchpriority="high">
-        <img class="hero-shot script-review" src="assets/rrs-career/script-review.webp" alt="Ramesh R Sharma sits between two colleagues as they study the pages on a table." aria-hidden="true" width="1536" height="1024" fetchpriority="low" decoding="async">
-        <img class="hero-shot studio-conversation" src="assets/rrs-career/studio-conversation.webp" alt="Ramesh R Sharma and colleagues beside the studio monitors and mixing console." aria-hidden="true" width="1536" height="1024" fetchpriority="low" decoding="async">
-        <img class="hero-shot team-discussion" src="assets/rrs-career/team-discussion.webp" alt="Ramesh R Sharma gestures with both hands as the team looks on." aria-hidden="true" width="1536" height="1024" fetchpriority="low" decoding="async">
-        <img class="hero-shot recording-room" src="assets/rrs-career/recording-room.webp" alt="Ramesh R Sharma seated with three colleagues next to the recording booth." aria-hidden="true" width="1536" height="1024" fetchpriority="low" decoding="async">
-      </div>
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Film &amp; Television Director <span>·</span> Writer</p>
-          <h1 id="hero-title">Ramesh R <em>Sharma</em></h1>
-          <p class="intro">From assisting on <i>Mahabharat</i> and <i>Baghban</i> to writing and directing <i>The New Face of India</i>.</p>
-          <div class="hero-actions">
-            <a class="button" href="#filmography">View filmography <svg class="icon down-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="play-link" href="assets/rrs-career/1431520168256880.mp4" data-reel><span class="circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Watch reel</a>
+    <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero hero--production-set" aria-labelledby="hero-title">
+        <div class="hero__set-dressing" aria-hidden="true">
+            <div class="hero__set-light"></div>
+            <div class="hero__set-camera"></div>
+            <div class="hero__set-filmstrip">
+                <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766901441/DSC08995_lnmion.jpg" alt="" fetchpriority="high">
+                <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766900320/IMG-20210510-WA0031_qj7vcw.jpg" alt="" loading="lazy">
+                <img src="https://m.media-amazon.com/images/M/MV5BYzZiY2QyNTMtNTMzMi00ODZkLWEwNWItYmJiM2MyNWJmY2Q5XkEyXkFqcGc@._V1_.jpg" alt="" loading="lazy">
+            </div>
+            <div class="hero__set-chair"><span>DIRECTOR</span></div>
+            <div class="hero__set-clapper"><span>SCENE</span><span>TAKE</span><span>ROLL</span><i></i></div>
+            <div class="hero__set-reel"></div>
+        </div>
+        <div class="hero__topline" aria-hidden="true"><span>Ramesh R Sharma</span><span class="hero__menu-mark"><i></i><i></i><i></i></span></div>
+        <button class="hero__roll-button" id="roll-camera" type="button" aria-pressed="false"><span class="roll-button__lamp"></span><span class="roll-button__copy"><strong>ROLL CAMERA</strong><small>Enter the story</small></span><span class="roll-button__icon" aria-hidden="true">▶</span></button>
+        <p class="hero__roll-status" id="roll-status" aria-live="polite">STANDBY · READY WHEN YOU ARE</p>
+        <div class="hero__content container">
+            <div class="hero__text">
+                <h1 id="hero-title" class="hero__title">Ramesh R Sharma</h1>
+                <h2 class="hero__subtitle">Film Director, Writer, Assistant Director</h2>
+                <p class="hero__tagline">From Assistant to Director - A Journey Through Indian Cinema</p>
+                <p class="hero__description">With decades of experience in Bollywood, connected to the legendary B.R. Films and having worked under B.R. Chopra and Ravi Chopra.</p>
+                <div class="hero__buttons">
+                    <a class="btn btn--primary" href="#visual-stories">See the Photographs <span aria-hidden="true">↘</span></a>
+                    <a class="btn btn--outline" href="#contact">Professional Enquiries <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="hero__image hero__portrait-card">
+                <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766900320/IMG-20210510-WA0031_qj7vcw.jpg" alt="Portrait of Ramesh R Sharma" class="hero__img" data-image-fallback="Portrait of Ramesh R Sharma" fetchpriority="high" decoding="async">
+                <span class="hero__portrait-caption">THE DIRECTOR · BEHIND THE FRAME</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-trailer" aria-label="A filmmaker’s journey">
+        <div class="story-trailer__track" aria-hidden="true">
+            <span>LIGHT</span><i>✳</i><span>CAMERA</span><i>✳</i><span>STORY</span><i>✳</i><span>DIRECTOR</span><i>✳</i><span>LIGHT</span><i>✳</i><span>CAMERA</span><i>✳</i><span>STORY</span><i>✳</i><span>DIRECTOR</span><i>✳</i>
+        </div>
+        <div class="story-trailer__caption"><span>THE WORK BEHIND THE FRAME</span><span>SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span></div>
+    </section>
+
+    <!-- Curated photography and film diary -->
+    <section class="rrs-visual-gallery rrs-visual-gallery--home" id="visual-stories" aria-labelledby="visual-stories-title">
+      <div class="container">
+        <div class="rrs-visual-gallery__header">
+          <div class="rrs-visual-gallery__intro">
+            <p class="rrs-visual-gallery__eyebrow">THE CAREER · IN PICTURES</p>
+            <h2 id="visual-stories-title">Beyond the credits.<br><em>Into the frame.</em></h2>
+          </div>
+          <div class="rrs-visual-gallery__aside">
+            <p>An intimate visual journey through directing, television, casting and life on set.</p>
+            <a href="behind-the-frame.html#visual-archive">Explore the visual archive <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="hero-base">
-          <a class="scroll-cue" href="#bio"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg> Scroll to explore</a>
-          <div class="hero-controls" hidden>
-            <div class="meter" aria-hidden="true"><span class="number">01</span><span class="track"></span>05</div>
-            <span class="sr-only" aria-live="polite" aria-atomic="true" id="shot-description"></span>
-            <button type="button" class="circle previous" aria-label="Previous hero photograph"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button type="button" class="circle next" aria-label="Next hero photograph"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          </div>
-        </div>
+        <div class="rrs-visual-gallery__grid rrs-visual-gallery__grid--authentic"><figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--ek-se-badhkar-ek" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/141469637552957.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Ek Se Badhkar Ek — on the set"><img src="assets/rrs-career/141469637552957.jpg" alt="Archival behind-the-scenes photograph at the television set of Ek Se Badhkar Ek" loading="eager" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2020</span><h3>Ek Se Badhkar Ek — on the set</h3><p class="rrs-visual-card__excerpt" lang="auto">बी आर फिल्म्स की धारावाहिक “एक से बढ़कर एक” के शूटिंग के पर कॉमेडी के बादशाह, मशहूर कलाकार जगदीप, असरानी, सृष्टि करनी, मोहन आज़ाद एवं गुफी पेंटल के साथ निर्देशन करते हुए</p></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--kalpna-set" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1163999679100338.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Behind the camera with Kalpna Saini"><img src="assets/rrs-career/1163999679100338.webp" alt="Ramesh R Sharma on a professional shoot with actress Kalpna Saini" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2025</span><h3>Behind the camera with Kalpna Saini</h3><p class="rrs-visual-card__excerpt" lang="auto">At the time of Shooting set as Actor-Director with Actress Kalpna Saini</p></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--ravi-chopra" data-visual-category="television" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/993051049528536.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Ravi Chopra visits the studio"><img src="assets/rrs-career/993051049528536.webp" alt="Archival group photograph from a television-series inaugural event" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">TELEVISION · 2024</span><h3>Ravi Chopra visits the studio</h3><p class="rrs-visual-card__excerpt" lang="auto">पुरानी यादें..... हमारे बॉस...फिल्म जगत में हमारे गुरु स्वर्गीय श्री रवि चोपड़ा जी हमारे निर्देशन में बनने वाली पहली सीरियल का मुहूर्त में उद्घाटन करने के लिए मुख्य अतिथि के…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p lang="auto">पुरानी यादें..... हमारे बॉस...फिल्म जगत में हमारे गुरु स्वर्गीय श्री रवि चोपड़ा जी हमारे निर्देशन में बनने वाली पहली सीरियल का मुहूर्त में उद्घाटन करने के लिए मुख्य अतिथि के रूप में शूटिंग के सेट पर पहुंचे। साथ में निर्माता स्वर्गीय श्री बाबूलाल Bodul जी , संगीतकार स्वर्गीय श्री KhokanChodhari जी, कैमरामैन ( DOP) स्वर्गीय श्री अशोक राव (मंसूर भाई), आर्ट डायरेक्टर मधु पांडे जी.....</p></details></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--jhansi-ki-rani" data-visual-category="television" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/145156850517569.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Jhansi Ki Rani — archival production moment"><img src="assets/rrs-career/145156850517569.jpg" alt="Historic behind-the-scenes moment at the television production of Jhansi Ki Rani" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">TELEVISION · 2020</span><h3>Jhansi Ki Rani — archival production moment</h3><p class="rrs-visual-card__excerpt" lang="auto">{ “ यादें तेरी श्रृंगार बन गई ”💌 } एच. एम. वीडियो की प्रसिद्ध धारावाहिक - ‘ झांसी की रानी’ के शूटिंग सेट पर सुप्रसिद्ध अभिनेत्री एवं निर्माता “ हेमा मालिनी” जी को शूटिंग के…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p lang="auto">{ “ यादें तेरी श्रृंगार बन गई ”💌 } एच. एम. वीडियो की प्रसिद्ध धारावाहिक - ‘ झांसी की रानी’ के शूटिंग सेट पर सुप्रसिद्ध अभिनेत्री एवं निर्माता “ हेमा मालिनी” जी को शूटिंग के बाद शूट किए गए सीन को मॉनिटर पर दिखाते हुए …🎬</p></details></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--vande-mataram" data-visual-category="television" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1196936009140038.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Vande Mataram — television set"><img src="assets/rrs-career/1196936009140038.webp" alt="Archival image showing crew and performers associated with Vande Mataram" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">TELEVISION · 2025</span><h3>Vande Mataram — television set</h3><p class="rrs-visual-card__excerpt" lang="auto">At the Shooting set of the Serial Vande Mataram.. With Actor Dharmesh Tiwari and Adarsh Gautam</p></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--mehar-shirin" data-visual-category="casting" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/767212525445724.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Mehar — Shirin Kanchwala meeting"><img src="assets/rrs-career/767212525445724.jpg" alt="Multiple photographs from a script discussion for the film Mehar" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">CASTING & COLLABORATION · 2023</span><h3>Mehar — Shirin Kanchwala meeting</h3><p class="rrs-visual-card__excerpt" lang="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के लिए साउथ की सुप्रसिद्ध नायिका शिरीन कांचवाला का आगमन हमारी ऑफिस में हुआ. इसके दौरान फिल्म के…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p lang="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के लिए साउथ की सुप्रसिद्ध नायिका शिरीन कांचवाला का आगमन हमारी ऑफिस में हुआ. इसके दौरान फिल्म के स्क्रिप्ट का डिस्कशन हुआ तथा उन्हें नायिका की भूमिका के लिए साइन किया गया..इस दौरान लेखक नीरज मिश्रा तथा अन्य लोग भी मौजूद रहे.. प्रोड्यूसर - सिद्धार्थ उदय रोमन डायरेक्टर - रमेश आर. शर्मा</p></details></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--dev-sharma" data-visual-category="casting" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/820062963494013.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Film and series casting conversations"><img src="assets/rrs-career/820062963494013.jpg" alt="Office photographs documenting a meeting with actor Dev Sharma and casting director Avdhesh Kushwaha" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">CASTING & COLLABORATION · 2024</span><h3>Film and series casting conversations</h3><p class="rrs-visual-card__excerpt" lang="auto">Renowned Bollywood actor Mr. Dev Sharma, known for his lead roles in hit movies such as &quot;Heropanti,&quot; &quot;Muzaffarnagar,&quot; and &quot;Yaariyan,&quot; visited my office alongside casting…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p lang="auto">Renowned Bollywood actor Mr. Dev Sharma, known for his lead roles in hit movies such as &quot;Heropanti,&quot; &quot;Muzaffarnagar,&quot; and &quot;Yaariyan,&quot; visited my office alongside casting director Mr. Avdhesh Kushwaha. Our conversation during the meeting was extremely valuable, setting the stage for an upcoming collaboration on a web series with Mr. Dev Sharma.</p></details></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--archival-scene" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1405082591658711.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: An archival scene in progress"><img src="assets/rrs-career/1405082591658711.jpg" alt="Indoor staged dramatic scene with two seated performers and a standing person gesturing" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2026</span><h3>An archival scene in progress</h3><p class="rrs-visual-card__excerpt" lang="auto">A production moment from behind the camera.</p></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--archival-script-session" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1405092378324399.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: A script in the making"><img src="assets/rrs-career/1405092378324399.jpg" alt="Archival group photograph of people reviewing a script" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2026</span><h3>A script in the making</h3><p class="rrs-visual-card__excerpt" lang="auto">An archival moment of script preparation and discussion.</p></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--mehar-arya" data-visual-category="casting" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/759782756188701.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Mehar — Arya Babbar casting"><img src="assets/rrs-career/759782756188701.jpg" alt="Photographic collage of Arya Babbar casting discussions for Mehar" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">CASTING & COLLABORATION · 2023</span><h3>Mehar — Arya Babbar casting</h3><p class="rrs-visual-card__excerpt" lang="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के मुख्य खलनायक की भूमिका के लिए एक्टर आर्य बब्बर ( सन ऑफ राज बब्बर ) को साइन किया गया..साथ में लेखक…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p lang="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के मुख्य खलनायक की भूमिका के लिए एक्टर आर्य बब्बर ( सन ऑफ राज बब्बर ) को साइन किया गया..साथ में लेखक नीरज मिश्रा एवं कास्टिंग डायरेक्टर अवधेश कुशवाहा मौजूद रहे। प्रोड्यूसर - सिद्धार्थ उदय रोमन डायरेक्टर - रमेश आर. शर्मा</p></details></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--kalpna-shoot-conversation" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1163998375767135.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: A working moment with Kalpna Saini"><img src="assets/rrs-career/1163998375767135.webp" alt="Ramesh R Sharma with actress Kalpna Saini on a studio set" loading="lazy" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2025</span><h3>A working moment with Kalpna Saini</h3><p class="rrs-visual-card__excerpt" lang="auto">At the time of Shooting set as Actor-Director with Actress Kalpna Saini</p></figcaption></figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--ad-film-cast rrs-visual-card--clip" data-visual-category="videos" data-visual-kind="video"><div class="rrs-visual-card__media rrs-visual-card__media--video"><video controls playsinline preload="metadata" poster="assets/rrs-career/1163999679100338.webp" aria-label="Video: Actor-director on commercial film set"><source src="assets/rrs-career/4078791705724783.mp4" type="video/mp4">This browser cannot play the video.</video></div><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">FILM DIARY · 2025</span><h3>An advertisement shoot with cast</h3><p class="rrs-visual-card__excerpt" lang="auto">At the time of commercial Ad film as Actor-Director with Actress Kalpna Saini and Sweta Soni</p></figcaption></figure>
+<figure id="studio" class="rrs-visual-card rrs-visual-card--career rrs-visual-card--script-review" data-visual-category="studio" data-visual-kind="photo">
+  <a class="rrs-visual-card__media" href="assets/rrs-career/script-review.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph — Reading through the script">
+    <img src="assets/rrs-career/script-review.webp" width="1536" height="1024" alt="Ramesh R Sharma sits between two colleagues as they study the pages on a table." loading="lazy" decoding="async">
+    <span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span>
+  </a>
+  <figcaption class="rrs-visual-card__caption">
+    <span class="rrs-visual-card__eyebrow">STUDIO</span>
+    <h3>Reading through the script</h3>
+    <p class="rrs-visual-card__excerpt">Ramesh R Sharma and two colleagues review a scene together.</p>
+  </figcaption>
+</figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--studio-conversation" data-visual-category="studio" data-visual-kind="photo">
+  <a class="rrs-visual-card__media" href="assets/rrs-career/studio-conversation.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph — At the mixing desk">
+    <img src="assets/rrs-career/studio-conversation.webp" width="1536" height="1024" alt="Ramesh R Sharma and colleagues beside the studio monitors and mixing console." loading="lazy" decoding="async">
+    <span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span>
+  </a>
+  <figcaption class="rrs-visual-card__caption">
+    <span class="rrs-visual-card__eyebrow">STUDIO</span>
+    <h3>At the mixing desk</h3>
+    <p class="rrs-visual-card__excerpt">A conversation with the team in the recording studio.</p>
+  </figcaption>
+</figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--team-discussion" data-visual-category="studio" data-visual-kind="photo">
+  <a class="rrs-visual-card__media" href="assets/rrs-career/team-discussion.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph — Talking through a scene">
+    <img src="assets/rrs-career/team-discussion.webp" width="1536" height="1024" alt="Ramesh R Sharma gestures with both hands as the team looks on." loading="lazy" decoding="async">
+    <span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span>
+  </a>
+  <figcaption class="rrs-visual-card__caption">
+    <span class="rrs-visual-card__eyebrow">STUDIO</span>
+    <h3>Talking through a scene</h3>
+    <p class="rrs-visual-card__excerpt">Ramesh demonstrates a movement during a group discussion.</p>
+  </figcaption>
+</figure>
+<figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--recording-room" data-visual-category="studio" data-visual-kind="photo">
+  <a class="rrs-visual-card__media" href="assets/rrs-career/recording-room.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph — In the recording room">
+    <img src="assets/rrs-career/recording-room.webp" width="1536" height="1024" alt="Ramesh R Sharma seated with three colleagues next to the recording booth." loading="lazy" decoding="async">
+    <span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span>
+  </a>
+  <figcaption class="rrs-visual-card__caption">
+    <span class="rrs-visual-card__eyebrow">STUDIO</span>
+    <h3>In the recording room</h3>
+    <p class="rrs-visual-card__excerpt">A moment together by the studio window.</p>
+  </figcaption>
+</figure></div>
+        <p class="rrs-visual-gallery__note">A life in film, told through the moments between takes.</p>
       </div>
     </section>
 
-    <dialog class="reel" aria-labelledby="reel-title">
-      <button type="button" class="circle close" aria-label="Close reel" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-      <video playsinline controls preload="none" aria-labelledby="reel-title"></video>
-      <div class="reel-info">
-        <p class="eyebrow">On set</p>
-        <h2 id="reel-title" aria-live="polite">Crafting the camera angle</h2>
-        <ol class="playlist">
-          <li><button type="button" data-src="assets/rrs-career/1431520168256880.mp4" aria-pressed="true">Crafting the camera angle</button></li>
-          <li><button type="button" data-src="assets/rrs-career/1447602276432880.mp4" aria-pressed="false">Directing The Last Encounter</button></li>
-          <li><button type="button" data-src="assets/rrs-career/4078791705724783.mp4" aria-pressed="false">An advertising shoot</button></li>
-        </ol>
-        <a class="text-link" href="behind-the-frame.html#videos">All videos <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </dialog>
-
-    <section class="biography chapter" id="bio" aria-labelledby="bio-title">
-      <div class="container">
-        <div class="bio-grid">
-          <figure class="archive-print">
-            <a href="assets/rrs-career/141469637552957.jpg" data-photo data-title="On the set of Ek Se Badhkar Ek">
-              <img src="assets/rrs-career/141469637552957.jpg" width="1080" height="712" loading="lazy" alt="The cast and crew of Ek Se Badhkar Ek on set">
-              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-            </a>
-            <figcaption>On the set of <i>Ek Se Badhkar Ek</i></figcaption>
-          </figure>
-          <div class="bio-copy">
-            <p class="eyebrow">Biography</p>
-            <h2 id="bio-title">The <em>filmmaker</em></h2>
-            <p>Born in Uttar Pradesh, Ramesh R Sharma began as a trainee assistant director on <i>Bahadur Shah Zafar</i> in 1986. At B.R. Films, he worked under B.R. Chopra and Ravi Chopra on productions for both film and television.</p>
-            <p>His work spans assistant and second unit direction, writing and directing. He went on to direct <i>Awaaz-e-Hind Vande Mataram</i> and <i>The New Face of India</i>, alongside commercials for brands including Clinic Plus, Godrej and Lux.</p>
-            <a class="text-link" href="#directors-cut">Director’s cut <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <ol class="timeline" aria-label="Career milestones">
-          <li><span>1986</span>First steps on <i>Bahadur Shah Zafar</i></li>
-          <li><span>1990</span>Trainee assistant on <i>Mahabharat</i></li>
-          <li><span>1993–96</span>Assistant direction on <i>Kanoon</i> and <i>Jhansi Ki Rani</i></li>
-          <li><span>1997–98</span>Directing <i>Awaaz-e-Hind Vande Mataram</i></li>
-          <li><span>2003</span>Assistant director on <i>Baghban</i></li>
-          <li><span>2011</span>Writing and directing <i>The New Face of India</i></li>
-        </ol>
-      </div>
+    <!-- Cinematic credit strip -->
+    <section class="film-reel" aria-label="Creative disciplines">
+        <div class="film-reel__label">A career across</div>
+        <div class="film-reel__item"><span>01</span><strong>Feature Films</strong></div>
+        <div class="film-reel__item"><span>02</span><strong>Television</strong></div>
+        <div class="film-reel__item"><span>03</span><strong>Direction & Writing</strong></div>
     </section>
 
-    <section class="directors-cut chapter" id="directors-cut" aria-labelledby="cut-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Selected work</p>
-            <h2 id="cut-title">Director’s <em>cut</em></h2>
-          </div>
-          <a class="text-link" href="https://www.imdb.com/name/nm13643229/" target="_blank" rel="noopener noreferrer">IMDb profile <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <!-- Selected directing work / verified reel destination -->
+    <section id="directors-cut" class="directors-cut production-chapter production-chapter--edit" aria-labelledby="directors-cut-title">
+        <div class="chapter-art chapter-art--edit" aria-hidden="true"><span>PLAYBACK</span><span>TAKE 02</span></div>
+        <div class="directors-cut__inner container">
+            <div class="directors-cut__visual">
+                <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766901441/DSC08995_lnmion.jpg"
+                     alt="Behind-the-scenes photograph from Ramesh R Sharma’s filmmaking work"
+                     data-image-fallback="Behind the frame"
+                     loading="lazy" decoding="async">
+                <span class="directors-cut__frame-label">ON SET · BEHIND THE FRAME</span>
+            </div>
+            <div class="directors-cut__copy">
+                <p class="eyebrow">SELECTED DIRECTING WORK</p>
+                <h2 id="directors-cut-title">Stories made<br><em>to be seen.</em></h2>
+                <p class="directors-cut__intro">A selection from Ramesh R Sharma’s directing and writing credits, alongside a career across Indian film and television production.</p>
+                <div class="directors-cut__credits">
+                    <a href="https://www.imdb.com/name/nm13643229/" target="_blank" rel="noopener noreferrer">
+                        <span class="directors-cut__number">01</span>
+                        <span><strong>The New Face of India</strong><small>Short film · Director / Writer · 2011</small></span>
+                        <span class="directors-cut__arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://www.imdb.com/title/tt20205284/" target="_blank" rel="noopener noreferrer">
+                        <span class="directors-cut__number">02</span>
+                        <span><strong>Awaaz-e-Hind Vande Mataram</strong><small>Television series · Director / Writer · 1997–1998</small></span>
+                        <span class="directors-cut__arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://www.imdb.com/name/nm13643229/" target="_blank" rel="noopener noreferrer">
+                        <span class="directors-cut__number">03</span>
+                        <span><strong>The Last Encounter</strong><small>Independent film · Director / Writer</small></span>
+                        <span class="directors-cut__arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <a class="directors-cut__reel" href="https://www.imdb.com/name/nm13643229/" target="_blank" rel="noopener noreferrer">
+                    <span class="directors-cut__play" aria-hidden="true">▶</span>
+                    <span><strong>Explore the IMDb filmography</strong><small>Selected credits and professional profile</small></span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
         </div>
-        <div class="selected">
-          <a href="https://www.imdb.com/title/tt20205284/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/rrs-career/1196936009140038.webp" width="1440" height="1440" loading="lazy" alt="Script discussion on the set of Vande Mataram">
-            <div><small>1997–98 · Television series</small><h3>Awaaz-e-Hind Vande Mataram</h3><p>Director &amp; Writer</p></div>
-            <span class="circle"><svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
-          </a>
-          <a href="assets/rrs-career/1196930835807222.webp" data-photo data-title="The New Face of India · Music launch">
-            <img src="assets/rrs-career/1196930835807222.webp" width="1440" height="1440" loading="lazy" alt="At the music launch of The New Face of India">
-            <div><small>2011 · Short film</small><h3>The New Face of India</h3><p>Director &amp; Writer</p></div>
-            <span class="circle"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-          </a>
-          <a href="assets/rrs-career/1447602276432880.mp4" data-reel>
-            <img src="assets/rrs-career/1405082591658711.jpg" width="1600" height="1077" loading="lazy" alt="A scene in rehearsal">
-            <div><small>Independent film</small><h3>The Last Encounter</h3><p>Director &amp; Writer</p></div>
-            <span class="circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
-          </a>
-        </div>
-      </div>
     </section>
 
-    <section class="filmography chapter" id="filmography" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Screen credits</p>
-            <h2 id="work-title">Filmography</h2>
-          </div>
-          <a class="text-link" href="#tv-serials">Television credits <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-        <div class="filters" role="group" aria-label="Filter filmography by category" hidden>
-          <button type="button" data-film-filter="all" aria-pressed="true">All credits</button>
-          <button type="button" data-film-filter="film" aria-pressed="false">Films</button>
-          <button type="button" data-film-filter="direction" aria-pressed="false">Directing</button>
-          <button type="button" data-film-filter="advertising" aria-pressed="false">Advertising</button>
-        </div>
-        <p class="sr-only" id="filmography-status" aria-live="polite"></p>
-        <div class="filmography__category" data-film-category="film">
-            <h3>Feature films</h3>
-            <div class="film-grid">
-                <div class="film-card">
-                    <h4>Baghban (2003)</h4>
-                    <p class="film-role">Assistant Director</p>
-                </div>
-                <div class="film-card">
-                    <h4>BoyFriend (1993)</h4>
-                    <p class="film-role">Third Assistant Director</p>
-                </div>
-                <div class="film-card">
-                    <h4>Ghar Ka Kanoon (1995)</h4>
-                    <p class="film-role">Third Assistant Director</p>
-                </div>
-                <div class="film-card">
-                    <h4>Ganga aur Gayatri</h4>
-                    <p class="film-role">Associate Director</p>
+    <!-- Biography Section -->
+    <section id="bio" class="biography production-chapter production-chapter--dossier">
+        <div class="chapter-art chapter-art--dossier" aria-hidden="true"><span>DIRECTOR’S NOTES</span><i></i><i></i><i></i></div>
+        <div class="container">
+            <p class="eyebrow">BEHIND THE FRAME</p>
+            <h2 class="section__title">The filmmaker</h2>
+            <div class="biography__content">
+                <div class="biography__text">
+                    <p class="biography__intro">Director Ramesh R Sharma’s journey spans decades of Indian film and television production. Connected to B.R. Films, he worked under B.R. Chopra and Ravi Chopra, building his craft across films, television serials, and advertisements.</p>
                 </div>
             </div>
-        </div>
+            <div class="director-dossier" aria-label="Director's career dossier">
+                <div class="director-dossier__margin" aria-hidden="true">
+                    <span>RRS</span><i></i><i></i><i></i><i></i><i></i><i></i>
+                    <small>SCENE<br>03</small>
+                </div>
+                <div class="director-dossier__main">
+                    <div class="director-dossier__topline">
+                        <span>PERSONNEL FILE · DIRECTOR</span>
+                        <span>EST. 1986</span>
+                    </div>
+                    <div class="director-dossier__headline">
+                        <span class="director-dossier__index">03</span>
+                        <div><p>THE STORY SO FAR</p><h3>A life shaped<br><em>on set.</em></h3></div>
+                        <span class="director-dossier__pencil" aria-hidden="true">✳</span>
+                    </div>
+                    <div class="director-dossier__facts">
+                        <article class="director-dossier__fact director-dossier__fact--origin">
+                            <span class="director-dossier__number">01 / ORIGIN</span>
+                            <h4>Where it began</h4>
+                            <p>Born in Uttar Pradesh, India</p>
+                            <span class="director-dossier__scribble" aria-hidden="true">The beginning</span>
+                        </article>
+                        <article class="director-dossier__fact director-dossier__fact--start">
+                            <span class="director-dossier__number">02 / FIRST FRAME</span>
+                            <h4>1986</h4>
+                            <p>Started as a trainee assistant director</p>
+                            <span class="director-dossier__stamp">TAKE ONE</span>
+                        </article>
+                        <article class="director-dossier__fact director-dossier__fact--legacy">
+                            <span class="director-dossier__number">03 / THE LEGACY</span>
+                            <h4>B.R. Films</h4>
+                            <p>Worked under B.R. Chopra and Ravi Chopra</p>
+                            <span class="director-dossier__rule" aria-hidden="true"></span>
+                        </article>
+                        <article class="director-dossier__fact director-dossier__fact--craft">
+                            <span class="director-dossier__number">04 / THE CRAFT</span>
+                            <h4>Across departments</h4>
+                            <p>Second Unit Director · Assistant Director · Director · Writer</p>
+                            <span class="director-dossier__handwritten">Story. Scene. Emotion.</span>
+                        </article>
+                    </div>
+                    <div class="director-dossier__footer">
+                        <span>DIRECTOR’S WORKING NOTES</span><span>KEEP ROLLING <b aria-hidden="true">↗</b></span>
+                    </div>
+                </div>
+                <div class="director-dossier__ghost" aria-hidden="true">THE CRAFT</div>
+            </div>
 
-        <div class="filmography__category" data-film-category="direction">
-            <h3>Independent direction</h3>
-            <div class="film-grid">
-                <div class="film-card">
-                    <h4>The New Face of India (2011)</h4>
-                    <p class="film-role">Director/Writer</p>
-                    <span class="film-type">Youth Movie</span>
-                </div>
-                <div class="film-card">
-                    <h4>The Last Encounter</h4>
-                    <p class="film-role">Director/Writer</p>
-                    <span class="film-type">Youth Movie</span>
-                </div>
-                <div class="film-card">
-                    <h4>Main Gerua Tu Hara</h4>
-                    <p class="film-role">Director/Writer</p>
-                </div>
-            </div>
-        </div>
 
-        <div class="filmography__category" data-film-category="advertising">
-            <h3>Advertising films</h3>
-            <div class="ad-grid">
-                <div class="ad-card">
-                    <h4>Clinic Plus</h4>
-                    <p>Hair Care</p>
+    <!-- Career Highlights -->
+    <section class="highlights production-chapter production-chapter--crew">
+        <div class="chapter-art chapter-art--crew" aria-hidden="true"><span>THE CRAFT</span></div>
+        <div class="container">
+            <p class="eyebrow">THE CRAFT, OVER TIME</p>
+            <h2 class="section__title">Career highlights</h2>
+            <div class="highlights__grid">
+                <div class="highlight-card">
+                    <div class="highlight-card__icon" aria-hidden="true">01 / FILM</div>
+                    <h3>B.R. Films Legacy</h3>
+                    <p>Worked as assistant director under legendary B.R. Chopra and Ravi Chopra for decades</p>
                 </div>
-                <div class="ad-card">
-                    <h4>Godrej Hair Die</h4>
-                    <p>Beauty</p>
+                <div class="highlight-card">
+                    <div class="highlight-card__icon" aria-hidden="true">02 / TV</div>
+                    <h3>Television Excellence</h3>
+                    <p>Contributed to iconic TV serials like Mahabharat, Jhansi Ki Rani, and Kanoon</p>
                 </div>
-                <div class="ad-card">
-                    <h4>Maharashtra Raja Lottery</h4>
-                    <p>Entertainment</p>
+                <div class="highlight-card">
+                    <div class="highlight-card__icon" aria-hidden="true">03 / STORY</div>
+                    <h3>Independent Direction</h3>
+                    <p>Directed youth movies and original content including "The New Face of India"</p>
                 </div>
-                <div class="ad-card">
-                    <h4>Ritasa Acting Academy</h4>
-                    <p>Advertisement Film · Director</p>
-                </div>
-                <div class="ad-card">
-                    <h4>Diana Blanket</h4>
-                    <p>Advertisement Film · Director</p>
-                </div>
-                <div class="ad-card">
-                    <h4>Rasana</h4>
-                    <p>B.R. Ad Film · Director</p>
-                </div>
-                <div class="ad-card">
-                    <h4>Rinshakti</h4>
-                    <p>B.R. Ad Film · Director</p>
-                </div>
-                <div class="ad-card">
-                    <h4>Lux</h4>
-                    <p>Beauty</p>
+                <div class="highlight-card">
+                    <div class="highlight-card__icon" aria-hidden="true">04 / AD</div>
+                    <h3>Advertisement Films</h3>
+                    <p>Created commercials for major brands like Clinic Plus, Godrej, and Lux</p>
                 </div>
             </div>
         </div>
-      </div>
     </section>
 
-    <section class="television chapter" id="tv-serials" aria-labelledby="tv-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Series &amp; serials</p>
-            <h2 id="tv-title">Television</h2>
-          </div>
-          <a class="text-link" href="behind-the-frame.html#television">From the sets <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <section class="on-set-interlude" aria-label="Behind the frame">
+        <div class="on-set-interlude__image">
+            <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766901441/DSC08995_lnmion.jpg" alt="Cinema production equipment and a film set between takes" loading="lazy" decoding="async">
+            <span class="on-set-interlude__frame">FRAME 01 · BETWEEN TAKES</span>
         </div>
-        <div class="tv-featured">
-          <article>
-            <div class="poster"><strong lang="hi">महाभारत</strong><img src="https://m.media-amazon.com/images/M/MV5BYzZiY2QyNTMtNTMzMi00ODZkLWEwNWItYmJiM2MyNWJmY2Q5XkEyXkFqcGc@._V1_.jpg" alt="Mahabharat television poster" loading="lazy"></div>
-            <h3>Mahabharat <small>1990</small></h3>
-            <p>Trainee Assistant Director</p>
-          </article>
-          <article>
-            <div class="poster period"><img src="assets/rrs-career/145156850517569.jpg" alt="Behind the scenes of Jhansi Ki Rani" loading="lazy"><strong lang="hi">झाँसी की रानी</strong></div>
-            <h3>Jhansi Ki Rani <small>1995–96</small></h3>
-            <p>Assistant Director</p>
-          </article>
-          <article>
-            <div class="poster"><strong lang="hi">विष्णु पुराण</strong><img src="https://m.media-amazon.com/images/M/MV5BMTg3ZmYzOGItMzVkZi00NmZjLTg3ZmEtNGY0MTcyMmRmODA5XkEyXkFqcGc@._V1_.jpg" alt="Vishnu Puran television poster" loading="lazy"></div>
-            <h3>Vishnu Puran</h3>
-            <p>Assistant Director</p>
-          </article>
+        <div class="on-set-interlude__copy">
+            <p class="eyebrow">BEHIND THE FRAME</p>
+            <h2>Every story begins<br><em>before “action”.</em></h2>
+            <p>Years on set. Countless decisions. A story shaped one scene at a time.</p>
+            <div class="on-set-interlude__sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="on-set-interlude__note">A FILMMAKER’S JOURNEY · 1986—PRESENT</span>
         </div>
-        <div class="tv-grid">
-            <div class="tv-category">
-                <h3>Popular TV Serials</h3>
-                <div class="serial-list">
-                    <div class="serial-item">
-                        <h4>Kanoon (1993-1996)</h4>
-                        <p>Assistant Director</p>
+    </section>
+
+    <!-- Career Timeline -->
+    <section class="timeline production-chapter production-chapter--reel">
+        <div class="chapter-art chapter-art--reel" aria-hidden="true"><span>1986 — PRESENT</span></div>
+        <div class="container">
+            <p class="eyebrow">1986 — PRESENT</p>
+            <h2 class="section__title">A career in chapters</h2>
+            <div class="timeline__container">
+                <div class="timeline__item left">
+                    <div class="timeline__year">1986</div>
+                    <div class="timeline__content">
+                        <h4>Career Beginning</h4>
+                        <p>Started as trainee assistant director with Bahadur Shah Zafar</p>
                     </div>
-                    <div class="serial-item">
-                        <h4>Ek Se Badhkar Ek (1995)</h4>
-                        <p>Assistant Director</p>
+                </div>
+                <div class="timeline__item right">
+                    <div class="timeline__year">1990</div>
+                    <div class="timeline__content">
+                        <h4>Mahabharat</h4>
+                        <p>Worked on the iconic Mahabharat TV series</p>
                     </div>
-                    <div class="serial-item">
-                        <h4>Rangoli</h4>
-                        <p>Assistant Director</p>
+                </div>
+                <div class="timeline__item left">
+                    <div class="timeline__year">1993-1996</div>
+                    <div class="timeline__content">
+                        <h4>Television Success</h4>
+                        <p>Assistant director on Kanoon and Jhansi Ki Rani TV series</p>
                     </div>
-                    <div class="serial-item">
-                        <h4>Changez Khan</h4>
-                        <p>Assistant Director</p>
+                </div>
+                <div class="timeline__item right">
+                    <div class="timeline__year">1997-1998</div>
+                    <div class="timeline__content">
+                        <h4>Independent Direction</h4>
+                        <p>Directed Awaaz-e-hind Vande Mataram</p>
                     </div>
-                    <div class="serial-item">
-                        <h4>Bada Aadmi</h4>
-                        <p>Assistant Director</p>
+                </div>
+                <div class="timeline__item left">
+                    <div class="timeline__year">2003</div>
+                    <div class="timeline__content">
+                        <h4>Film Success</h4>
+                        <p>Assistant director on Baghban film</p>
                     </div>
-                    <div class="serial-item">
-                        <h4>Aurat (1997)</h4>
-                        <p>Assistant Director</p>
-                    </div>
-                    <div class="serial-item">
-                        <h4>Main Dilli Hoon</h4>
-                        <p>Associate / Assistant Director</p>
-                    </div>
-                    <div class="serial-item">
-                        <h4>Ek Aur Mahabharat</h4>
-                        <p>Television Serial</p>
-                    </div>
-                    <div class="serial-item">
-                        <h4>Ramayan (B.R. TV)</h4>
-                        <p>Television Serial</p>
+                </div>
+                <div class="timeline__item right">
+                    <div class="timeline__year">2011</div>
+                    <div class="timeline__content">
+                        <h4>Youth Cinema</h4>
+                        <p>Directed "The New Face of India"</p>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="tv-category">
+    <!-- Filmography Section -->
+    <section id="filmography" class="filmography production-chapter production-chapter--archive">
+        <div class="chapter-art chapter-art--archive" aria-hidden="true"><span>CONTINUITY LOG</span><span>SHOT LIST / 01</span></div>
+        <div class="container">
+            <p class="eyebrow">SELECTED CREDITS</p>
+            <h2 class="section__title">The body of work</h2>
+            <p class="filmography__intro">Selected credits across cinema, independent direction and advertising. Television work is explored in its own chapter below.</p>
+            <div class="archive-slate" aria-label="Production archive index">
+                <div class="archive-slate__top"><span>PRODUCTION ARCHIVE</span><span>RRS / 001—019</span></div>
+                <div class="archive-slate__body">
+                    <div class="archive-slate__clap" aria-hidden="true"></div>
+                    <div><span class="archive-slate__label">CAREER SPAN</span><strong>1986 <i>—</i> PRESENT</strong></div>
+                    <div><span class="archive-slate__label">FORMATS</span><strong>FILM <i>·</i> TELEVISION <i>·</i> COMMERCIALS</strong></div>
+                    <span class="archive-slate__stamp">SELECTED WORKS</span>
+                </div>
+            </div>
+            <div class="filmography__filters" role="group" aria-label="Filter filmography by category">
+                <button class="filmography__filter is-active" type="button" data-film-filter="all" aria-pressed="true">All credits</button>
+                <button class="filmography__filter" type="button" data-film-filter="film" aria-pressed="false">Films</button>
+                <button class="filmography__filter" type="button" data-film-filter="direction" aria-pressed="false">Directing</button>
+                <button class="filmography__filter" type="button" data-film-filter="advertising" aria-pressed="false">Advertising</button>
+            </div>
+            <p class="filmography__status" id="filmography-status" aria-live="polite">Showing all 3 categories</p>
+            
+            <div class="filmography__category" data-film-category="film">
+                <h3>Films as Assistant Director</h3>
+                <div class="film-grid">
+                    <div class="film-card">
+                        <h4>Baghban (2003)</h4>
+                        <p class="film-role">Assistant Director</p>
+                    </div>
+                    <div class="film-card">
+                        <h4>BoyFriend (1993)</h4>
+                        <p class="film-role">Third Assistant Director</p>
+                    </div>
+                    <div class="film-card">
+                        <h4>Ghar Ka Kanoon (1995)</h4>
+                        <p class="film-role">Third Assistant Director</p>
+                    </div>
+                    <div class="film-card">
+                        <h4>Ganga aur Gayatri</h4>
+                        <p class="film-role">Associate Director</p>
+                    </div>                    
+                </div>
+            </div>
+
+            <div class="filmography__category" data-film-category="direction">
                 <h3>Independent Direction</h3>
-                <div class="serial-list">
-                    <div class="serial-item">
-                        <h4>Awaaz-e-hind Vande Mataram (1997-1998)</h4>
-                        <p>Director/Writer</p>
+                <div class="film-grid">
+                    <div class="film-card">
+                        <h4>The New Face of India (2011)</h4>
+                        <p class="film-role">Director/Writer</p>
+                        <span class="film-type">Youth Movie</span>
                     </div>
-                    <div class="serial-item">
-                        <h4>Nanhi Ki Muskan</h4>
-                        <p>Director</p>
+                    <div class="film-card">
+                        <h4>The Last Encounter</h4>
+                        <p class="film-role">Director/Writer</p>
+                        <span class="film-type">Youth Movie</span>
                     </div>
-                    <div class="serial-item">
-                        <h4>Pardesi</h4>
-                        <p>Director</p>
+                    <div class="film-card">
+                        <h4>Main Gerua Tu Hara</h4>
+                        <p class="film-role">Director/Writer</p>
                     </div>
-                    <div class="serial-item">
-                        <h4>Mohabbat Youn Nahi Hoti</h4>
-                        <p>Director</p>
+                </div>
+            </div>
+
+            <div class="filmography__category" data-film-category="advertising">
+                <h3>Advertisement Films</h3>
+                <div class="ad-grid">
+                    <div class="ad-card">
+                        <h4>Clinic Plus</h4>
+                        <p>Hair Care</p>
+                    </div>
+                    <div class="ad-card">
+                        <h4>Godrej Hair Die</h4>
+                        <p>Beauty</p>
+                    </div>
+                    <div class="ad-card">
+                        <h4>Maharashtra Raja Lottery</h4>
+                        <p>Entertainment</p>
+                    </div>
+                    <div class="ad-card">
+                        <h4>Ritasa Acting Academy</h4>
+                        <p>Advertisement Film · Director</p>
+                    </div>
+                    <div class="ad-card">
+                        <h4>Diana Blanket</h4>
+                        <p>Advertisement Film · Director</p>
+                    </div>
+                    <div class="ad-card">
+                        <h4>Rasana</h4>
+                        <p>B.R. Ad Film · Director</p>
+                    </div>
+                    <div class="ad-card">
+                        <h4>Rinshakti</h4>
+                        <p>B.R. Ad Film · Director</p>
+                    </div>
+                    <div class="ad-card">
+                        <h4>Lux</h4>
+                        <p>Beauty</p>
                     </div>
                 </div>
             </div>
         </div>
-      </div>
     </section>
 
-    <section class="rrs-visual-gallery chapter" id="visual-stories" aria-labelledby="gallery-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Photo gallery</p>
-            <h2 id="gallery-title">In the <em>studio</em></h2>
-          </div>
-          <a href="behind-the-frame.html" class="text-link">Full archive <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <!-- TV Serials Showcase -->
+    <section id="tv-serials" class="tv-serials production-chapter production-chapter--broadcast">
+        <div class="chapter-art chapter-art--broadcast" aria-hidden="true"><span>ON AIR</span></div>
+        <div class="container">
+            <p class="eyebrow">THE SMALL SCREEN</p>
+            <h2 class="section__title">A life in television</h2>
+            
+            <div class="broadcast-intro" aria-hidden="true"><span>TRANSMISSION LOG</span><div class="broadcast-intro__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>ARCHIVE SIGNAL · 01</span></div>
+            <div class="tv-showcase">
+                <div class="tv-featured">
+                    <div class="featured-serial">
+                        <div class="featured-serial__image" data-poster-title="Mahabharat">
+                            <img src="https://m.media-amazon.com/images/M/MV5BYzZiY2QyNTMtNTMzMi00ODZkLWEwNWItYmJiM2MyNWJmY2Q5XkEyXkFqcGc@._V1_.jpg" alt="Mahabharat television serial poster" class="featured-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="featured-serial__content">
+                            <h3>Mahabharat (1990)</h3>
+                            <p class="role-badge">Trainee Assistant Director</p>
+                            <p>Worked on the legendary B.R. Chopra's epic television series that became a cultural phenomenon in India.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="featured-serial">
+                        <div class="featured-serial__image featured-serial__image--jhansi" data-poster-title="Jhansi Ki Rani (1995–1996)">
+                            <div class="jhansi-archive-art" role="img" aria-label="Archival title artwork for the 1995–1996 television series Jhansi Ki Rani">
+                                <span class="jhansi-archive-art__overline">TELEVISION ARCHIVE · 1995—1996</span>
+                                <strong lang="hi">झाँसी की रानी</strong>
+                                <em>JHANSI KI RANI</em>
+                                <span class="jhansi-archive-art__rule"></span>
+                                <small>ASSISTANT DIRECTION · PERIOD DRAMA</small>
+                            </div>
+                        </div>
+                        <div class="featured-serial__content">
+                            <h3>Jhansi Ki Rani (1995-1996)</h3>
+                            <p class="role-badge">Assistant Director</p>
+                            <p>Contributed to the historic television series about the valiant queen Rani Lakshmibai of Jhansi.</p>
+                        </div>
+                    </div>
+
+                    <div class="featured-serial">
+                        <div class="featured-serial__image" data-poster-title="Vishnu Puran">
+                            <img src="https://m.media-amazon.com/images/M/MV5BMTg3ZmYzOGItMzVkZi00NmZjLTg3ZmEtNGY0MTcyMmRmODA5XkEyXkFqcGc@._V1_.jpg" alt="Vishnu Puran television serial poster" class="featured-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="featured-serial__content">
+                            <h3>Vishnu Puran</h3>
+                            <p class="role-badge">Assistant Director</p>
+                            <p>Worked on the legendary B.R. Chopra's epic television series that became a cultural phenomenon in India.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tv-grid">
+                <div class="tv-category">
+                    <h3>Popular TV Serials</h3>
+                    <div class="serial-list">
+                        <div class="serial-item">
+                            <h4>Kanoon (1993-1996)</h4>
+                            <p>Assistant Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Ek Se Badhkar Ek (1995)</h4>
+                            <p>Assistant Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Rangoli</h4>
+                            <p>Assistant Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Changez Khan</h4>
+                            <p>Assistant Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Bada Aadmi</h4>
+                            <p>Assistant Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Aurat (1997)</h4>
+                            <p>Assistant Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Main Dilli Hoon</h4>
+                            <p>Associate / Assistant Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Ek Aur Mahabharat</h4>
+                            <p>Television Serial</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Ramayan (B.R. TV)</h4>
+                            <p>Television Serial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tv-category">
+                    <h3>Independent Direction</h3>
+                    <div class="serial-list">
+                        <div class="serial-item">
+                            <h4>Awaaz-e-hind Vande Mataram (1997-1998)</h4>
+                            <p>Director/Writer</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Nanhi Ki Muskan</h4>
+                            <p>Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Pardesi</h4>
+                            <p>Director</p>
+                        </div>
+                        <div class="serial-item">
+                            <h4>Mohabbat Youn Nahi Hoti</h4>
+                            <p>Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="studio-grid">
-          <figure class="rrs-visual-card" data-visual-category="studio" data-visual-kind="photo">
-            <a class="rrs-visual-card__media" href="assets/rrs-career/script-review.webp" aria-label="View photo — Reading through the script">
-              <img src="assets/rrs-career/script-review.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Ramesh R Sharma sits between two colleagues as they study the pages on a table.">
-              <span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-            </a>
-            <figcaption class="rrs-visual-card__caption">
-              <span class="rrs-visual-card__eyebrow">Studio</span>
-              <h3>Reading through the script</h3>
-              <p class="rrs-visual-card__excerpt">Ramesh R Sharma and two colleagues review a scene together.</p>
-            </figcaption>
-          </figure>
-          <figure class="rrs-visual-card" data-visual-category="studio" data-visual-kind="photo">
-            <a class="rrs-visual-card__media" href="assets/rrs-career/studio-conversation.webp" aria-label="View photo — At the mixing desk">
-              <img src="assets/rrs-career/studio-conversation.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Ramesh R Sharma and colleagues beside the studio monitors and mixing console.">
-              <span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-            </a>
-            <figcaption class="rrs-visual-card__caption">
-              <span class="rrs-visual-card__eyebrow">Studio</span>
-              <h3>At the mixing desk</h3>
-              <p class="rrs-visual-card__excerpt">A conversation with the team in the recording studio.</p>
-            </figcaption>
-          </figure>
-          <figure class="rrs-visual-card" data-visual-category="studio" data-visual-kind="photo">
-            <a class="rrs-visual-card__media" href="assets/rrs-career/team-discussion.webp" aria-label="View photo — Talking through a scene">
-              <img src="assets/rrs-career/team-discussion.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Ramesh R Sharma gestures with both hands as the team looks on.">
-              <span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-            </a>
-            <figcaption class="rrs-visual-card__caption">
-              <span class="rrs-visual-card__eyebrow">Studio</span>
-              <h3>Talking through a scene</h3>
-              <p class="rrs-visual-card__excerpt">Ramesh demonstrates a movement during a group discussion.</p>
-            </figcaption>
-          </figure>
-          <figure class="rrs-visual-card" data-visual-category="studio" data-visual-kind="photo">
-            <a class="rrs-visual-card__media" href="assets/rrs-career/recording-room.webp" aria-label="View photo — In the recording room">
-              <img src="assets/rrs-career/recording-room.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Ramesh R Sharma seated with three colleagues next to the recording booth.">
-              <span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-            </a>
-            <figcaption class="rrs-visual-card__caption">
-              <span class="rrs-visual-card__eyebrow">Studio</span>
-              <h3>In the recording room</h3>
-              <p class="rrs-visual-card__excerpt">A moment together by the studio window.</p>
-            </figcaption>
-          </figure>
-        </div>
-        <details class="more-photos">
-          <summary>More from the sets <span>12 stories</span></summary>
-          <div class="rrs-visual-gallery__grid">
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--ek-se-badhkar-ek" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/141469637552957.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Ek Se Badhkar Ek — on the set"><img src="assets/rrs-career/141469637552957.jpg" alt="Archival behind-the-scenes photograph at the television set of Ek Se Badhkar Ek" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2020</span><h3>Ek Se Badhkar Ek — on the set</h3><p class="rrs-visual-card__excerpt" dir="auto">बी आर फिल्म्स की धारावाहिक “एक से बढ़कर एक” के शूटिंग के पर कॉमेडी के बादशाह, मशहूर कलाकार जगदीप, असरानी, सृष्टि करनी, मोहन आज़ाद एवं गुफी पेंटल के साथ निर्देशन करते हुए</p></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--kalpna-set" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1163999679100338.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Behind the camera with Kalpna Saini"><img src="assets/rrs-career/1163999679100338.webp" alt="Ramesh R Sharma on a professional shoot with actress Kalpna Saini" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2025</span><h3>Behind the camera with Kalpna Saini</h3><p class="rrs-visual-card__excerpt" dir="auto">At the time of Shooting set as Actor-Director with Actress Kalpna Saini</p></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--ravi-chopra" data-visual-category="television" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/993051049528536.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Ravi Chopra visits the studio"><img src="assets/rrs-career/993051049528536.webp" alt="Archival group photograph from a television-series inaugural event" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">TELEVISION · 2024</span><h3>Ravi Chopra visits the studio</h3><p class="rrs-visual-card__excerpt" dir="auto">पुरानी यादें..... हमारे बॉस...फिल्म जगत में हमारे गुरु स्वर्गीय श्री रवि चोपड़ा जी हमारे निर्देशन में बनने वाली पहली सीरियल का मुहूर्त में उद्घाटन करने के लिए मुख्य अतिथि के…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p dir="auto">पुरानी यादें..... हमारे बॉस...फिल्म जगत में हमारे गुरु स्वर्गीय श्री रवि चोपड़ा जी हमारे निर्देशन में बनने वाली पहली सीरियल का मुहूर्त में उद्घाटन करने के लिए मुख्य अतिथि के रूप में शूटिंग के सेट पर पहुंचे। साथ में निर्माता स्वर्गीय श्री बाबूलाल Bodul जी , संगीतकार स्वर्गीय श्री KhokanChodhari जी, कैमरामैन ( DOP) स्वर्गीय श्री अशोक राव (मंसूर भाई), आर्ट डायरेक्टर मधु पांडे जी.....</p></details></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--jhansi-ki-rani" data-visual-category="television" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/145156850517569.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Jhansi Ki Rani — archival production moment"><img src="assets/rrs-career/145156850517569.jpg" alt="Historic behind-the-scenes moment at the television production of Jhansi Ki Rani" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">TELEVISION · 2020</span><h3>Jhansi Ki Rani — archival production moment</h3><p class="rrs-visual-card__excerpt" dir="auto">{ “ यादें तेरी श्रृंगार बन गई ”💌 } एच. एम. वीडियो की प्रसिद्ध धारावाहिक - ‘ झांसी की रानी’ के शूटिंग सेट पर सुप्रसिद्ध अभिनेत्री एवं निर्माता “ हेमा मालिनी” जी को शूटिंग के…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p dir="auto">{ “ यादें तेरी श्रृंगार बन गई ”💌 } एच. एम. वीडियो की प्रसिद्ध धारावाहिक - ‘ झांसी की रानी’ के शूटिंग सेट पर सुप्रसिद्ध अभिनेत्री एवं निर्माता “ हेमा मालिनी” जी को शूटिंग के बाद शूट किए गए सीन को मॉनिटर पर दिखाते हुए …🎬</p></details></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--vande-mataram" data-visual-category="television" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1196936009140038.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Vande Mataram — television set"><img src="assets/rrs-career/1196936009140038.webp" alt="Archival image showing crew and performers associated with Vande Mataram" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">TELEVISION · 2025</span><h3>Vande Mataram — television set</h3><p class="rrs-visual-card__excerpt" dir="auto">At the Shooting set of the Serial Vande Mataram.. With Actor Dharmesh Tiwari and Adarsh Gautam</p></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--mehar-shirin" data-visual-category="casting" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/767212525445724.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Mehar — Shirin Kanchwala meeting"><img src="assets/rrs-career/767212525445724.jpg" alt="Multiple photographs from a script discussion for the film Mehar" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">CASTING & COLLABORATION · 2023</span><h3>Mehar — Shirin Kanchwala meeting</h3><p class="rrs-visual-card__excerpt" dir="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के लिए साउथ की सुप्रसिद्ध नायिका शिरीन कांचवाला का आगमन हमारी ऑफिस में हुआ. इसके दौरान फिल्म के…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p dir="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के लिए साउथ की सुप्रसिद्ध नायिका शिरीन कांचवाला का आगमन हमारी ऑफिस में हुआ. इसके दौरान फिल्म के स्क्रिप्ट का डिस्कशन हुआ तथा उन्हें नायिका की भूमिका के लिए साइन किया गया..इस दौरान लेखक नीरज मिश्रा तथा अन्य लोग भी मौजूद रहे.. प्रोड्यूसर - सिद्धार्थ उदय रोमन डायरेक्टर - रमेश आर. शर्मा</p></details></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--dev-sharma" data-visual-category="casting" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/820062963494013.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Film and series casting conversations"><img src="assets/rrs-career/820062963494013.jpg" alt="Office photographs documenting a meeting with actor Dev Sharma and casting director Avdhesh Kushwaha" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">CASTING & COLLABORATION · 2024</span><h3>Film and series casting conversations</h3><p class="rrs-visual-card__excerpt" dir="auto">Renowned Bollywood actor Mr. Dev Sharma, known for his lead roles in hit movies such as &quot;Heropanti,&quot; &quot;Muzaffarnagar,&quot; and &quot;Yaariyan,&quot; visited my office alongside casting…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p dir="auto">Renowned Bollywood actor Mr. Dev Sharma, known for his lead roles in hit movies such as &quot;Heropanti,&quot; &quot;Muzaffarnagar,&quot; and &quot;Yaariyan,&quot; visited my office alongside casting director Mr. Avdhesh Kushwaha. Our conversation during the meeting was extremely valuable, setting the stage for an upcoming collaboration on a web series with Mr. Dev Sharma.</p></details></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--archival-scene" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1405082591658711.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: An archival scene in progress"><img src="assets/rrs-career/1405082591658711.jpg" alt="Indoor staged dramatic scene with two seated performers and a standing person gesturing" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2026</span><h3>An archival scene in progress</h3><p class="rrs-visual-card__excerpt" dir="auto">A production moment from behind the camera.</p></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--archival-script-session" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1405092378324399.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: A script in the making"><img src="assets/rrs-career/1405092378324399.jpg" alt="Archival group photograph of people reviewing a script" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2026</span><h3>A script in the making</h3><p class="rrs-visual-card__excerpt" dir="auto">An archival moment of script preparation and discussion.</p></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--mehar-arya" data-visual-category="casting" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/759782756188701.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Mehar — Arya Babbar casting"><img src="assets/rrs-career/759782756188701.jpg" alt="Photographic collage of Arya Babbar casting discussions for Mehar" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">CASTING & COLLABORATION · 2023</span><h3>Mehar — Arya Babbar casting</h3><p class="rrs-visual-card__excerpt" dir="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के मुख्य खलनायक की भूमिका के लिए एक्टर आर्य बब्बर ( सन ऑफ राज बब्बर ) को साइन किया गया..साथ में लेखक…</p><details class="rrs-visual-card__original"><summary>Read more</summary><p dir="auto">गोल्डन पिक्सल के बैनरतले बनने वाली फिल्म &#39; मेहर - ए डिवाइन लव स्टोरी &#39; के मुख्य खलनायक की भूमिका के लिए एक्टर आर्य बब्बर ( सन ऑफ राज बब्बर ) को साइन किया गया..साथ में लेखक नीरज मिश्रा एवं कास्टिंग डायरेक्टर अवधेश कुशवाहा मौजूद रहे। प्रोड्यूसर - सिद्धार्थ उदय रोमन डायरेक्टर - रमेश आर. शर्मा</p></details></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--kalpna-shoot-conversation" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/1163998375767135.webp" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: A working moment with Kalpna Saini"><img src="assets/rrs-career/1163998375767135.webp" alt="Ramesh R Sharma with actress Kalpna Saini on a studio set" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2025</span><h3>A working moment with Kalpna Saini</h3><p class="rrs-visual-card__excerpt" dir="auto">At the time of Shooting set as Actor-Director with Actress Kalpna Saini</p></figcaption></figure>
-          <figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--ad-film-cast rrs-visual-card--clip" data-visual-category="videos" data-visual-kind="video"><div class="rrs-visual-card__media rrs-visual-card__media--video"><video controls playsinline preload="none" poster="assets/rrs-career/1163999679100338.webp" aria-label="Video: Actor-director on commercial film set"><source src="assets/rrs-career/4078791705724783.mp4" type="video/mp4">This browser cannot play the video.</video></div><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">FILM DIARY · 2025</span><h3>An advertisement shoot with cast</h3><p class="rrs-visual-card__excerpt" dir="auto">At the time of commercial Ad film as Actor-Director with Actress Kalpna Saini and Sweta Soni</p></figcaption></figure>
-          </div>
-        </details>
-      </div>
     </section>
 
-    <section class="contact chapter" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Get in <em>touch</em></h2>
-          <p>For film, television and commercial enquiries, connect with Ramesh R Sharma on his professional and social profiles.</p>
-          <span class="location">India &nbsp; / &nbsp; Directing &amp; writing since 1986</span>
+    <!-- Contact Section -->
+    <section id="contact" class="contact production-chapter production-chapter--credits">
+        <div class="chapter-art chapter-art--credits" aria-hidden="true"><span>ROLL CREDITS</span><i></i></div>
+        <div class="container">
+            <p class="eyebrow">END CREDITS</p>
+            <h2 class="section__title">Let’s make something meaningful</h2>
+            <div class="contact__content">
+                <div class="contact__info">
+                    <h3>Get in Touch</h3>
+                    <p>Connect with Ramesh R Sharma for film projects, collaborations, or professional inquiries.</p>
+                    
+                    <div class="contact__details">
+                        <div class="contact__item">
+                            <strong>Location:</strong> India
+                        </div>
+                        <div class="contact__item">
+                            <strong>Experience:</strong> 1986 - Present
+                        </div>
+                        <div class="contact__item">
+                            <strong>Specialization:</strong> Direction, Writing, Assistant Direction
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact__social">
+                    <h3>Social Media</h3>
+                    <div class="social-links">
+                        <a href="https://www.imdb.com/name/nm13643229/" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <span>IMDb Profile</span>
+                        </a>
+                        <a href="https://www.instagram.com/directoramesharma123/" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://in.linkedin.com/in/ramesh-r-sharma-26b376137" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://www.facebook.com/directoramesharma/" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="social-links">
-          <a href="https://www.imdb.com/name/nm13643229/" target="_blank" rel="noopener noreferrer">IMDb Profile <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://www.instagram.com/directoramesharma123/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://in.linkedin.com/in/ramesh-r-sharma-26b376137" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://www.facebook.com/directoramesharma/" target="_blank" rel="noopener noreferrer">Facebook <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
     </section>
 
-  </main>
-  <footer>
-    <div class="container footer-inner">
-      <p>© <span id="copyright-year">2027</span> Ramesh R Sharma. All rights reserved.</p>
-      <a href="#home">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
-  </footer>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="copyright-year">2026</span> Ramesh R Sharma. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+function scrollToSection(sectionId) {
+    var targetSection = document.getElementById(sectionId);
+    if(targetSection){
+        var headerHeight = document.querySelector('.header').offsetHeight || 0;
+        var targetPosition = targetSection.offsetTop - headerHeight;
+        window.scrollTo({top: targetPosition, behavior: 'smooth'});
+    }
+}
+    </script>
+    <script src="app.js"></script>
+    <script src="visual-archive.js" defer></script>
 </body>
 </html>
