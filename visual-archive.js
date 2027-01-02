@@ -2,31 +2,80 @@
 (() => {
   'use strict';
   const gallery = document.querySelector('.rrs-visual-gallery--archive');
-  if (gallery) {
-    const filters = gallery.querySelector('[data-visual-filters]');
-    const cards = [...gallery.querySelectorAll('[data-visual-category]')];
-    const status = gallery.querySelector('[data-visual-status]');
-    if (filters) filters.addEventListener('click', (event) => {
-      const button = event.target.closest('button[data-visual-filter]');
-      if (!button || !filters.contains(button)) return;
-      const category = button.dataset.visualFilter;
+  const toolbar = gallery?.querySelector('[data-visual-tools]');
+  if (toolbar) {
+    const search = toolbar.querySelector('[data-visual-search]');
+    const reset = toolbar.querySelector('[data-visual-reset]');
+    const status = toolbar.querySelector('[data-visual-status]');
+    const choices = [...toolbar.querySelectorAll('[data-visual-filter]')];
+    const back = gallery.querySelector('[data-visual-return]');
+    let category = 'all';
+
+    // Preserve Hindi vowel signs and allow punctuation or spaces between words.
+    const normalize = text => text.normalize('NFKC').toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+    const cards = [...gallery.querySelectorAll('[data-visual-category]')].map(card => {
+      const video = card.querySelector('video');
+      const text = [
+        card.querySelector('h3').textContent,
+        card.querySelector('.rrs-visual-card__eyebrow').firstChild.textContent,
+        card.querySelector('.rrs-visual-card__original p')?.textContent ||
+          card.querySelector('.rrs-visual-card__excerpt')?.textContent,
+        card.querySelector('img')?.alt || video?.getAttribute('aria-label')
+      ];
+      return { card, video, keywords: normalize(text.join(' ')) };
+    });
+
+    const update = () => {
+      const terms = normalize(search.value).split(' ').filter(Boolean);
       let shown = 0;
-      for (const card of cards) {
-        const visible = category === 'all' || (category === 'videos' ? card.dataset.visualKind === 'video' : category === card.dataset.visualCategory);
-        card.hidden = !visible;
-        // Filtering out a card must immediately stop its audio, too.
-        if (!visible) card.querySelectorAll('video').forEach(video => {
-          if (!video.paused) video.pause();
-        });
-        if (visible) shown++;
+      for (const { card, video, keywords } of cards) {
+        const match = category === 'all' || category === card.dataset.visualCategory ||
+          category === card.dataset.visualKind + 's';
+        card.hidden = !match || !terms.every(term => keywords.includes(term));
+        if (card.hidden && video && !video.paused) video.pause();
+        if (!card.hidden) shown++;
       }
-      for (const choice of filters.querySelectorAll('button[data-visual-filter]')) {
-        const active = choice === button;
+      for (const choice of choices) {
+        const active = choice.dataset.visualFilter === category;
         choice.classList.toggle('is-active', active);
         choice.setAttribute('aria-pressed', String(active));
       }
-      if (status) status.textContent = `${shown} career ${shown === 1 ? 'moment' : 'moments'}`;
+      const unit = category === 'videos' ? 'video' : category === 'photos' ? 'photo' : 'career moment';
+      status.textContent = shown
+        ? `${shown} ${unit}${shown === 1 ? '' : 's'}`
+        : 'No matches. Try another name, title or year.';
+      reset.hidden = category === 'all' && !search.value;
+      back.hidden = shown < 4;
+    };
+    const clear = () => {
+      search.value = '';
+      category = 'all';
+      update();
+    };
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        category = choice.dataset.visualFilter;
+        update();
+      });
+    }
+    search.addEventListener('input', update);
+    reset.addEventListener('click', () => {
+      clear();
+      search.focus({ preventScroll: true });
     });
+    // A bookmark or production credit can point to a previously filtered card.
+    const revealTarget = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.hidden && target.matches('[data-visual-category]')) {
+        clear();
+        target.scrollIntoView();
+      }
+    };
+    toolbar.hidden = false;
+    update();
+    revealTarget();
+    window.addEventListener('hashchange', revealTarget);
   }
 
   // A gallery video should never keep playing after the visitor scrolls past it.
@@ -64,17 +113,6 @@
     };
 
     if ('IntersectionObserver' in window) {
-      // Only fetch a preview frame near the viewport. Clips with a poster
-      // need no video data until the visitor presses play.
-      const previews = new IntersectionObserver(entries => {
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
-          target.preload = 'metadata';
-          previews.unobserve(target);
-        }
-      }, { rootMargin: '400px 0px' });
-      videos.filter(video => !video.poster).forEach(video => previews.observe(video));
-
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if ((!entry.isIntersecting || entry.intersectionRatio < minimumVisibleRatio) && !entry.target.paused) {

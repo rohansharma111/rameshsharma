@@ -62,12 +62,44 @@
 .rrs-visual-card__caption p { margin:0; max-width:56ch; color:#bcaf9c; font:400 13px/1.85 'DM Sans',sans-serif; }
 .rrs-visual-gallery__note,.rrs-visual-gallery__social-note { margin:26px 0 0; color:#a99b88; font:12px/1.8 'DM Sans',sans-serif; }
 .rrs-visual-gallery__social-note a { color:#d9b481; text-decoration:underline; text-underline-offset:4px; }
-.rrs-visual-gallery__filters { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 17px; }
+.rrs-visual-gallery__filters { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 6px; }
 .rrs-visual-gallery__filters button { appearance:none; border:1px solid rgba(195,154,102,.45); background:transparent; color:#e7d4b6; border-radius:2px; padding:12px 16px; min-height:44px; font:600 12px/1.3 'DM Sans',sans-serif; cursor:pointer; }
 .rrs-visual-gallery__filters button.is-active,.rrs-visual-gallery__filters button:hover { color:#15110d; background:#cfab78; border-color:#cfab78; }
 .rrs-visual-gallery__filters button:focus-visible { outline:2px solid #fff; outline-offset:4px; }
-.rrs-visual-gallery__status { color:#a99b88; font:11px/1.5 'DM Sans',sans-serif; margin:0 0 25px; }
-.rrs-visual-card[hidden] { display:none!important; }
+.rrs-visual-gallery__tools { scroll-margin-top:18px; }
+.rrs-visual-gallery__search {
+  display:flex; align-items:center; gap:12px; width:min(100%,440px);
+  margin:0 0 22px; color:#d7b787; border-bottom:1px solid #906e47;
+}
+.rrs-visual-gallery__search:focus-within { border-color:#f5dcb6; box-shadow:0 1px #f5dcb6; }
+.rrs-visual-gallery__search input {
+  flex:1; min-width:0; min-height:48px; padding:0; border:0; background:transparent;
+  color:var(--rrs-cream); color-scheme:dark; font:400 16px/1.5 'DM Sans',sans-serif;
+}
+.rrs-visual-gallery__search input:focus { outline:none; }
+.rrs-visual-gallery__search input::placeholder { color:#c1b5a4; opacity:1; }
+.rrs-visual-gallery__results {
+  display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; margin:0 0 14px;
+}
+.rrs-visual-gallery__status { color:#cdbfae; font:400 14px/1.55 'DM Sans',sans-serif; margin:0; }
+.rrs-visual-gallery__results button {
+  flex:none; padding:0 2px; min-height:44px; border:0; background:transparent; cursor:pointer;
+  font:600 13px/1.4 'DM Sans',sans-serif; color:#edd0a8; text-decoration:underline; text-underline-offset:4px;
+}
+.rrs-visual-gallery__results button:hover { color:white; }
+.rrs-visual-gallery [hidden] { display:none!important; }
+.rrs-visual-gallery__end {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; margin-top:24px;
+}
+.rrs-visual-gallery__end .rrs-visual-gallery__note { margin:0; }
+.rrs-visual-card:target { border-color:#eac38c; box-shadow:0 0 0 2px #c79d644d; }
+.rrs-visual-card--clip .rrs-visual-card__eyebrow {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.rrs-visual-card__duration {
+  font:500 13px/1.35 'DM Sans',sans-serif; font-variant-numeric:tabular-nums;
+  color:#e0c49d; letter-spacing:.04em;
+}
 html:has(.rrs-photo-dialog[open]) { overflow:hidden; }
 .rrs-photo-dialog {
   position:fixed; inset:0; width:min(96vw,1100px); max-height:94dvh;
@@ -164,7 +196,7 @@ html:has(.rrs-photo-dialog[open]) { overflow:hidden; }
  .rrs-visual-gallery .rrs-visual-gallery__grid--authentic .rrs-visual-card a.rrs-visual-card__media,
  .rrs-visual-gallery__grid--authentic .rrs-visual-card__media img { height:auto; }
  .rrs-visual-gallery__filters { gap:8px; }
- .rrs-visual-gallery__filters button { padding-inline:12px; }
+ .rrs-visual-gallery__filters button { flex:1 1 auto; padding-inline:11px; }
 }
 
 /* Film and television archive notes. */

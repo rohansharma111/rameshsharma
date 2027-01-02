@@ -17,7 +17,8 @@
     const navMenu = document.getElementById('primary-navigation');
     const navLinks = Array.from(document.querySelectorAll('.nav__link'));
     const currentPage = navLinks.find(link => link.getAttribute('aria-current') === 'page');
-    const sections = [...document.querySelectorAll('main section[id]')];
+    const sections = [...document.querySelectorAll('main section[id]')]
+      .filter(section => navLinks.some(link => link.getAttribute('href') === '#' + section.id));
     const contact = document.getElementById('contact');
 
     const closeMenu = () => {
@@ -167,30 +168,32 @@
       revealTargets.forEach((element) => element.classList.add('is-in-view'));
     }
 
-    // Accessible archive filters.
-    const filters = Array.from(document.querySelectorAll('[data-film-filter]'));
-    const categories = Array.from(document.querySelectorAll('[data-film-category]'));
+    // The career strip and the filter buttons use the same list of credits.
+    const filters = [...document.querySelectorAll('[data-film-filter]')];
+    const categories = [...document.querySelectorAll('[data-film-category]')];
     const status = document.getElementById('filmography-status');
-
-    filters.forEach((button) => {
-      button.addEventListener('click', () => {
-        const selected = button.dataset.filmFilter;
-        let visibleCount = 0;
-        filters.forEach((filter) => {
-          const active = filter === button;
-          filter.classList.toggle('is-active', active);
-          filter.setAttribute('aria-pressed', String(active));
-        });
-        categories.forEach((category) => {
-          const visible = selected === 'all' || category.dataset.filmCategory === selected;
-          category.hidden = !visible;
-          if (visible) visibleCount += 1;
-        });
-        if (status) {
-          status.textContent = selected === 'all'
-            ? 'Showing all ' + visibleCount + ' categories'
-            : 'Showing ' + visibleCount + ' ' + (visibleCount === 1 ? 'category' : 'categories');
-        }
+    const showCredits = selected => {
+      let visibleCount = 0;
+      filters.forEach(filter => {
+        const active = filter.dataset.filmFilter === selected;
+        filter.classList.toggle('is-active', active);
+        filter.setAttribute('aria-pressed', String(active));
+      });
+      categories.forEach(category => {
+        const visible = selected === 'all' || category.dataset.filmCategory === selected;
+        category.hidden = !visible;
+        category.classList.toggle('archive-enter', visible && !reducedMotion.matches);
+        if (visible) visibleCount += category.querySelectorAll('.film-card, .ad-card').length;
+      });
+      status.textContent = `Showing ${selected === 'all' ? 'all ' : ''}${visibleCount} ${visibleCount === 1 ? 'credit' : 'credits'}`;
+    };
+    filters.forEach(button => {
+      button.addEventListener('click', () => showCredits(button.dataset.filmFilter));
+    });
+    document.querySelectorAll('[data-credit-shortcut]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        showCredits(link.dataset.creditShortcut);
       });
     });
 
@@ -325,6 +328,10 @@
     };
     window.addEventListener('scroll', queueStoryProgress, { passive: true });
     window.addEventListener('resize', queueStoryProgress, { passive: true });
+    // Filters and expanding a caption can change the page length without a scroll.
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(queueStoryProgress).observe(document.body);
+    }
     updateStoryProgress();
 
     const timelineItems = Array.from(document.querySelectorAll('.timeline__item'));
@@ -340,20 +347,5 @@
     } else {
       timelineItems.forEach((item) => item.classList.add('is-scene-active'));
     }
-
-    // Filmography filters animate between archive chapters without hiding the transition.
-    document.querySelectorAll('[data-film-filter]').forEach((filter) => {
-      filter.addEventListener('click', () => {
-        const categories = Array.from(document.querySelectorAll('[data-film-category]'));
-        categories.forEach((category) => {
-          if (!category.hidden) {
-            category.classList.remove('archive-enter');
-            void category.offsetWidth;
-            category.classList.add('archive-enter');
-          }
-        });
-      });
-    });
-
   });
 })();

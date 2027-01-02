@@ -88,6 +88,10 @@
     }
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Mrs+Saint+Delafield&amp;display=swap">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cinematic.css">
     <link rel="stylesheet" href="film-world.css">
@@ -126,7 +130,7 @@
             <div class="hero__set-light"></div>
             <div class="hero__set-camera"></div>
             <div class="hero__set-filmstrip">
-                <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766901441/DSC08995_lnmion.jpg" alt="" fetchpriority="high">
+                <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766901441/DSC08995_lnmion.jpg" alt="" decoding="async">
                 <img src="https://res.cloudinary.com/dipuhwwmz/image/upload/v1766900320/IMG-20210510-WA0031_qj7vcw.jpg" alt="" loading="lazy">
                 <img src="https://m.media-amazon.com/images/M/MV5BYzZiY2QyNTMtNTMzMi00ODZkLWEwNWItYmJiM2MyNWJmY2Q5XkEyXkFqcGc@._V1_.jpg" alt="" loading="lazy">
             </div>
@@ -141,8 +145,8 @@
             <div class="hero__text">
                 <h1 id="hero-title" class="hero__title">Ramesh R Sharma</h1>
                 <h2 class="hero__subtitle">Film Director, Writer, Assistant Director</h2>
-                <p class="hero__tagline">From Assistant to Director - A Journey Through Indian Cinema</p>
-                <p class="hero__description">With decades of experience in Bollywood, connected to the legendary B.R. Films and having worked under B.R. Chopra and Ravi Chopra.</p>
+                <p class="hero__tagline">From Assistant to Director — A Journey Through Indian Cinema</p>
+                <p class="hero__description">Ramesh R Sharma began his career in 1986. At B.R. Films, he worked under B.R. Chopra and Ravi Chopra.</p>
                 <div class="hero__buttons">
                     <a class="btn btn--primary" href="#visual-stories">See the Photographs <span aria-hidden="true">↘</span></a>
                     <a class="btn btn--outline" href="#contact">Professional Enquiries <span aria-hidden="true">↗</span></a>
@@ -172,7 +176,7 @@
           </div>
           <div class="rrs-visual-gallery__aside">
             <p>An intimate visual journey through directing, television, casting and life on set.</p>
-            <a href="behind-the-frame.html#visual-archive">Explore the visual archive <span aria-hidden="true">↗</span></a>
+            <a href="behind-the-frame.html#archive-filters">Search the visual archive <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="rrs-visual-gallery__grid rrs-visual-gallery__grid--authentic"><figure class="rrs-visual-card rrs-visual-card--career rrs-visual-card--ek-se-badhkar-ek" data-visual-category="set" data-visual-kind="photo"><a class="rrs-visual-card__media" href="assets/rrs-career/141469637552957.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photograph: Ek Se Badhkar Ek — on the set"><img src="assets/rrs-career/141469637552957.jpg" width="1080" height="712" alt="Archival behind-the-scenes photograph at the television set of Ek Se Badhkar Ek" loading="eager" decoding="async"><span class="rrs-visual-card__zoom" aria-hidden="true">VIEW PHOTO ↗</span></a><figcaption class="rrs-visual-card__caption"><span class="rrs-visual-card__eyebrow">ON SET · 2020</span><h3>Ek Se Badhkar Ek — on the set</h3><p class="rrs-visual-card__excerpt" lang="hi">बी आर फिल्म्स की धारावाहिक “एक से बढ़कर एक” के शूटिंग के पर कॉमेडी के बादशाह, मशहूर कलाकार जगदीप, असरानी, सृष्टि करनी, मोहन आज़ाद एवं गुफी पेंटल के साथ निर्देशन करते हुए</p></figcaption></figure>
@@ -227,9 +231,9 @@
     <!-- Cinematic credit strip -->
     <section class="film-reel" aria-label="Creative disciplines">
         <div class="film-reel__label">A career across</div>
-        <div class="film-reel__item"><span>01</span><strong>Feature Films</strong></div>
-        <div class="film-reel__item"><span>02</span><strong>Television</strong></div>
-        <div class="film-reel__item"><span>03</span><strong>Direction & Writing</strong></div>
+        <a class="film-reel__item" href="#filmography" data-credit-shortcut="film"><span>01</span><strong>Feature Films</strong><span aria-hidden="true">↘</span></a>
+        <a class="film-reel__item" href="#tv-serials"><span>02</span><strong>Television</strong><span aria-hidden="true">↘</span></a>
+        <a class="film-reel__item" href="#filmography" data-credit-shortcut="direction"><span>03</span><strong>Direction &amp; Writing</strong><span aria-hidden="true">↘</span></a>
     </section>
 
     <!-- Selected directing work / verified reel destination -->
@@ -380,7 +384,7 @@
     </section>
 
     <!-- Career Timeline -->
-    <section class="timeline production-chapter production-chapter--reel">
+    <section id="career-timeline" class="timeline production-chapter production-chapter--reel">
         <div class="chapter-art chapter-art--reel" aria-hidden="true"><span>1986 — PRESENT</span></div>
         <div class="container">
             <p class="eyebrow">1986 — PRESENT</p>
@@ -440,7 +444,7 @@
             <h2 class="section__title">The body of work</h2>
             <p class="filmography__intro">Selected credits across cinema, independent direction and advertising. Television work is explored in its own chapter below.</p>
             <div class="archive-slate" aria-label="Production archive index">
-                <div class="archive-slate__top"><span>PRODUCTION ARCHIVE</span><span>RRS / 001—019</span></div>
+                <div class="archive-slate__top"><span>PRODUCTION ARCHIVE</span><span>RRS / 001—015</span></div>
                 <div class="archive-slate__body">
                     <div class="archive-slate__clap" aria-hidden="true"></div>
                     <div><span class="archive-slate__label">CAREER SPAN</span><strong>1986 <i>—</i> PRESENT</strong></div>
@@ -454,7 +458,7 @@
                 <button class="filmography__filter" type="button" data-film-filter="direction" aria-pressed="false">Directing</button>
                 <button class="filmography__filter" type="button" data-film-filter="advertising" aria-pressed="false">Advertising</button>
             </div>
-            <p class="filmography__status" id="filmography-status" aria-live="polite">Showing all 3 categories</p>
+            <p class="filmography__status" id="filmography-status" aria-live="polite">Showing all 15 credits</p>
             
             <div class="filmography__category" data-film-category="film">
                 <h3>Films as Assistant Director</h3>
@@ -485,11 +489,13 @@
                         <h4>The New Face of India (2011)</h4>
                         <p class="film-role">Director/Writer</p>
                         <span class="film-type">Youth Movie</span>
+                        <a class="credit-media" href="behind-the-frame.html#new-face-music" aria-label="View music launch photo for The New Face of India (2011)">View music launch photo <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="film-card">
                         <h4>The Last Encounter</h4>
                         <p class="film-role">Director/Writer</p>
                         <span class="film-type">Youth Movie</span>
+                        <a class="credit-media" href="behind-the-frame.html#encounter-briefing" aria-label="Watch on-set clip for The Last Encounter">Watch on-set clip <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="film-card">
                         <h4>Main Gerua Tu Hara</h4>
@@ -573,6 +579,7 @@
                             <h3>Jhansi Ki Rani (1995-1996)</h3>
                             <p class="role-badge">Assistant Director</p>
                             <p>Contributed to the historic television series about the valiant queen Rani Lakshmibai of Jhansi.</p>
+                            <a class="credit-media" href="behind-the-frame.html#jhansi-ki-rani" aria-label="View production photo for Jhansi Ki Rani (1995-1996)">View production photo <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
 
@@ -600,6 +607,7 @@
                         <div class="serial-item">
                             <h4>Ek Se Badhkar Ek (1995)</h4>
                             <p>Assistant Director</p>
+                            <a class="credit-media" href="behind-the-frame.html#ek-se-badhkar-ek" aria-label="View set photo for Ek Se Badhkar Ek (1995)">View set photo <span aria-hidden="true">↗</span></a>
                         </div>
                         <div class="serial-item">
                             <h4>Rangoli</h4>
@@ -638,6 +646,7 @@
                         <div class="serial-item">
                             <h4>Awaaz-e-hind Vande Mataram (1997-1998)</h4>
                             <p>Director/Writer</p>
+                            <a class="credit-media" href="behind-the-frame.html#vande-mataram" aria-label="View set photo for Awaaz-e-hind Vande Mataram (1997-1998)">View set photo <span aria-hidden="true">↗</span></a>
                         </div>
                         <div class="serial-item">
                             <h4>Nanhi Ki Muskan</h4>
